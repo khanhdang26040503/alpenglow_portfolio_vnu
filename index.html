@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Odyssey — Lê Khánh Đăng | Portfolio Kỹ năng số</title>
+  <title>Alpenglow — Lê Khánh Đăng | Portfolio Kỹ năng số</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Orbitron (Sci-Fi HUD) + Be Vietnam Pro (Nội dung tiếng Việt sắc nét) -->
+  <!-- Google Fonts: Orbitron (HUD) + Be Vietnam Pro (Nội dung) + Playfair Display (Nét thơ cho Alpenglow) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root {
-      --bg-rose-galaxy: #f9eef6;
+      --bg-rose-galaxy: #f7e4f2;
       --rose-accent: #be185d;
       --plum-deep: #3b0764;
-      --hud-glass: rgba(255, 255, 255, 0.85);
     }
 
     body {
@@ -29,68 +28,108 @@
       color: #2e1042;
       background-color: var(--bg-rose-galaxy);
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.30) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(192, 132, 252, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 52% 88%, rgba(251, 207, 232, 0.48) 0%, transparent 48%),
-        radial-gradient(circle at 75% 60%, rgba(167, 139, 250, 0.18) 0%, transparent 38%),
-        radial-gradient(rgba(190, 24, 93, 0.24) 1px, transparent 1px),
-        radial-gradient(rgba(126, 34, 206, 0.18) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 92px 92px, 148px 148px;
-      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 44px 62px;
+        radial-gradient(circle at 12% 16%, rgba(244, 114, 182, 0.52) 0%, transparent 40%),
+        radial-gradient(circle at 86% 14%, rgba(192, 132, 252, 0.46) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(251, 207, 232, 0.72) 0%, transparent 46%),
+        radial-gradient(circle at 76% 62%, rgba(167, 139, 250, 0.34) 0%, transparent 38%),
+        radial-gradient(circle at 22% 72%, rgba(249, 168, 212, 0.42) 0%, transparent 36%);
       background-attachment: fixed;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .font-hud {
-      font-family: 'Orbitron', sans-serif;
-      letter-spacing: 0.05em;
+    .font-hud { font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em; }
+    .font-serif-title { font-family: 'Playfair Display', serif; }
+
+    /* ===== LỚP BẦU TRỜI SAO & SAO BĂNG ===== */
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Các thẻ nổi bật rõ rệt trên nền thiên hà hồng */
+    .card-elevated {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 50px rgba(157, 23, 77, 0.14),
+        0 4px 16px rgba(126, 34, 206, 0.08);
+      border-radius: 22px;
     }
 
     .hud-panel {
-      background: var(--hud-glass);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(219, 39, 119, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
-        0 10px 30px rgba(190, 24, 93, 0.07),
-        inset 0 0 18px rgba(244, 114, 182, 0.06);
-      clip-path: polygon(
-        14px 0, calc(100% - 14px) 0,
-        100% 14px, 100% calc(100% - 14px),
-        calc(100% - 14px) 100%, 14px 100%,
-        0 calc(100% - 14px), 0 14px
-      );
+        0 14px 34px rgba(157, 23, 77, 0.10),
+        0 2px 10px rgba(126, 34, 206, 0.06);
+      border-radius: 20px;
       position: relative;
     }
 
-    .hud-panel-lavender {
-      border-color: rgba(147, 51, 234, 0.28);
-      box-shadow:
-        0 10px 30px rgba(126, 34, 206, 0.08),
-        inset 0 0 18px rgba(192, 132, 252, 0.08);
-    }
-
     .text-odyssey {
-      background: linear-gradient(120deg, #9d174d 0%, #db2777 48%, #7e22ce 100%);
+      background: linear-gradient(120deg, #9d174d 0%, #db2777 50%, #7e22ce 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(219, 39, 119, 0.16));
     }
 
-    .nav-planet {
+    /* ===== MỤC LỤC DÃY SAO ZIC-ZAC ===== */
+    .constellation-list {
+      position: relative;
+      padding: 6px 0;
+    }
+    .constellation-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 100%;
+      pointer-events: none;
+    }
+    .nav-star-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px 9px 0;
+      border-radius: 12px;
       transition: all 0.22s ease;
-      border-left: 3px solid transparent;
     }
-    .nav-planet:hover {
-      background: rgba(244, 114, 182, 0.14);
-      border-left-color: rgba(168, 85, 247, 0.7);
-      color: #831843;
+    .nav-star-item:hover {
+      background: rgba(244, 114, 182, 0.12);
     }
-    .nav-planet.active {
-      background: linear-gradient(90deg, rgba(236, 72, 153, 0.18) 0%, rgba(192, 132, 252, 0.06) 100%);
-      border-left-color: #be185d;
-      color: #831843;
-      font-weight: 600;
+    .nav-star-item.active {
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.16) 0%, rgba(192, 132, 252, 0.08) 100%);
+    }
+    .star-node {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #e9d5ff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.35);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .nav-star-item.active .star-node {
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
+    }
+    .nav-star-item:hover .star-node {
+      background: #f472b6;
     }
 
     @media (min-width: 1024px) {
@@ -103,13 +142,14 @@
     }
 
     .page-fade {
-      animation: hudFadeIn 0.32s ease forwards;
+      animation: hudFadeIn 0.35s ease forwards;
     }
     @keyframes hudFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Hiệu ứng bụi sao theo chuột */
     .sparkle-particle {
       position: fixed;
       pointer-events: none;
@@ -123,152 +163,184 @@
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(249, 238, 246, 0.9); }
-    ::-webkit-scrollbar-thumb { background: rgba(219, 39, 119, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: rgba(247, 228, 242, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(219, 39, 119, 0.38); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(126, 34, 206, 0.55); }
   </style>
 </head>
 <body class="antialiased selection:bg-pink-200 selection:text-fuchsia-950">
 
-  <!-- HEADER CỐ ĐỊNH TRÊN CÙNG -->
-  <header class="sticky top-0 z-40 h-16 bg-white/75 backdrop-blur-md border-b border-pink-300/60 shadow-sm shadow-pink-500/5">
-    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-full flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded border border-pink-300 text-pink-700" aria-label="Mở mục lục">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <div>
-          <div class="font-hud font-bold text-sm sm:text-base text-odyssey leading-none">DIGITAL ODYSSEY</div>
-          <div class="text-[10px] tracking-[0.16em] text-purple-700/90 uppercase mt-0.5 font-medium">Lê Khánh Đăng • VNU1001 (QHF11)</div>
-        </div>
+  <!-- NỀN SAO DI CHUYỂN & SAO BĂNG -->
+  <canvas id="galaxy-canvas"></canvas>
+
+  <!-- =============================================================== -->
+  <!-- TRANG BÌA CHÀO ĐÓN (LANDING COVER)                              -->
+  <!-- =============================================================== -->
+  <section id="cover-screen" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="card-elevated max-w-xl w-full p-8 sm:p-11 text-center page-fade">
+      <p class="text-xs text-purple-700/80 italic mb-2">✦ Chào mừng bạn ghé thăm không gian số của mình</p>
+      <p class="text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase">Đại học Quốc gia Hà Nội</p>
+      <p class="text-[11px] tracking-[0.14em] text-slate-500 uppercase mt-0.5">Trường Đại học Ngoại ngữ</p>
+
+      <div class="my-7">
+        <h1 class="font-serif-title italic text-5xl sm:text-6xl font-bold text-odyssey leading-tight">Alpenglow</h1>
+        <p class="text-sm sm:text-base text-slate-600 italic mt-2">
+          Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
+        </p>
       </div>
 
-      <div class="hidden md:flex items-center gap-2 px-4 py-1 border border-pink-300 bg-pink-50/80 rounded-full text-[11px] font-hud text-pink-800">
-        <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-<title>Alpenglow — Lê Khánh Đăng | Portfolio Kỹ năng số</title>      </div>
-      <div class="flex items-center gap-2.5">
-        <button id="toggle-sparkle-btn" type="button" class="px-3 py-1.5 rounded border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-medium transition">
-          ✨ <span class="hidden sm:inline">Stardust: Bật</span>
-        </button>
+      <div class="bg-pink-50/70 border border-pink-200/80 rounded-xl p-4 text-left text-xs sm:text-sm text-slate-700 space-y-1.5 mb-7">
+        <div><strong class="text-purple-950">Sinh viên:</strong> Lê Khánh Đăng • MSSV 26040503</div>
+        <div><strong class="text-purple-950">Chuyên ngành:</strong> Ngôn ngữ Anh — Khoa Ngôn ngữ và Văn hóa Anh</div>
+        <div><strong class="text-purple-950">Học phần:</strong> VNU1001 • Lớp học phần QHF11</div>
       </div>
+
+      <button id="enter-portfolio-btn" type="button" class="w-full py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-600 hover:brightness-110 shadow-lg shadow-pink-500/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+        <span>Lật mở Portfolio</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
     </div>
-  </header>
+  </section>
 
-  <!-- BỐ CỤC 3 CỘT CHUẨN BÁO ĐIỆN TỬ -->
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-5 lg:py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <!-- =============================================================== -->
+  <!-- KHÔNG GIAN PORTFOLIO CHÍNH (3 CỘT)                              -->
+  <!-- =============================================================== -->
+  <div id="portfolio-app" class="hidden relative z-10">
 
-      <!-- CỘT TRÁI CỐ ĐỊNH: MISSION STATUS + MỤC LỤC -->
-      <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 sticky-rail space-y-4">
-        <div class="hud-panel p-4">
-          <div class="flex items-center justify-between border-b border-pink-200 pb-2 mb-3">
-            <span class="font-hud text-[10px] tracking-widest text-pink-800">MISSION STATUS</span>
-            <span class="text-[11px] font-semibold text-emerald-600">Online</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 mb-3">
-            <div class="bg-pink-50/75 border border-pink-200/80 p-2.5 text-center rounded-sm">
-              <div class="text-[9px] text-slate-500 uppercase font-hud">Planets Scanned</div>
-              <div id="hud-planets-scanned" class="font-hud text-lg font-bold text-pink-700 mt-0.5">00 / 06</div>
-            </div>
-            <div class="bg-purple-50/75 border border-purple-200/80 p-2.5 text-center rounded-sm">
-              <div class="text-[9px] text-slate-500 uppercase font-hud">Data Fragments</div>
-              <div id="hud-data-percent" class="font-hud text-lg font-bold text-purple-700 mt-0.5">0%</div>
-            </div>
-          </div>
-
-          <div class="w-full h-2 bg-pink-100 overflow-hidden rounded-full">
-            <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 transition-all duration-500" style="width: 8%;"></div>
-          </div>
-          <div class="flex justify-between text-[10px] text-slate-500 mt-1.5 font-hud">
-            <span>LEARNING ORBIT</span>
-            <span class="text-pink-700 font-semibold">Progressing...</span>
-          </div>
-        </div>
-
-        <div class="hud-panel p-3.5">
-          <div class="font-hud text-[10px] tracking-widest text-pink-800 border-b border-pink-200 pb-2 mb-2 px-1">
-            NAVIGATION LOG
-          </div>
-          <nav id="nav-container" class="space-y-1"></nav>
-        </div>
-      </aside>
-
-      <!-- CỘT GIỮA: NỘI DUNG CHÍNH -->
-      <main class="lg:col-span-6 min-w-0 space-y-5">
-        <article id="page-content" class="hud-panel p-5 sm:p-7 lg:p-8 page-fade"></article>
-
-        <div class="hud-panel px-5 py-3.5 flex items-center justify-between gap-3">
-          <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-pink-800 bg-pink-50/70 border border-pink-300 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            <span>Mục trước</span>
+    <!-- HEADER CỐ ĐỊNH TRÊN CÙNG -->
+    <header class="sticky top-0 z-40 h-16 bg-white/80 backdrop-blur-md border-b border-white/90 shadow-sm shadow-pink-500/10">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-full flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-pink-300 text-pink-700" aria-label="Mở mục lục">
+            <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
-
-          <span id="page-indicator" class="font-hud text-xs text-purple-700 font-semibold">LOG 1 / 10</span>
-
-          <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-pink-800 bg-pink-50/70 border border-pink-300 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
-            <span>Mục tiếp</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          <button id="back-to-cover-btn" type="button" class="text-left group">
+            <div class="font-serif-title italic font-bold text-xl text-odyssey leading-none">Alpenglow</div>
+            <div class="text-[10px] tracking-[0.14em] text-purple-700/85 uppercase mt-0.5 font-medium">Lê Khánh Đăng • QHF11</div>
           </button>
         </div>
-      </main>
 
-      <!-- CỘT PHẢI CỐ ĐỊNH: ẢNH CHÂN DUNG LỚN + HỒ SƠ SINH VIÊN -->
-      <aside class="lg:col-span-3 sticky-rail space-y-4">
-        <div class="hud-panel hud-panel-lavender p-4">
-          <div class="flex items-center justify-between border-b border-purple-200 pb-2 mb-3">
-            <span class="font-hud text-[10px] tracking-widest text-purple-800">CREW PROFILE</span>
-            <span class="font-hud text-[10px] text-pink-700 font-semibold">No.26040503</span>
-          </div>
-
-          <!-- Ảnh chân dung lớn nổi bật -->
-          <div class="mb-4 text-center">
-            <div class="w-full max-w-[220px] aspect-[3/4] mx-auto rounded-xl overflow-hidden border-2 border-pink-300 bg-pink-50 shadow-md shadow-pink-500/15">
-              <img id="crew-avatar" src="./AnhThe.jpg" alt="Ảnh chân dung Lê Khánh Đăng" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/300x400/fce7f3/9d174d?text=AnhThe.jpg';">
-            </div>
-            <div id="crew-name" class="font-bold text-purple-950 text-lg mt-3">Lê Khánh Đăng</div>
-            <div class="text-[11px] font-hud text-pink-700 uppercase mt-0.5">Language Explorer</div>
-            <div id="crew-mssv" class="text-xs text-slate-500 mt-0.5">MSSV: 26040503</div>
-          </div>
-
-          <div class="space-y-2 text-xs text-slate-700 border-t border-purple-200/70 pt-3">
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500">Chuyên ngành:</span>
-              <span id="crew-major" class="font-semibold text-right text-purple-950"></span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500">Khoa:</span>
-              <span id="crew-faculty" class="font-medium text-right text-purple-950"></span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500">Đơn vị:</span>
-              <span id="crew-school" class="font-medium text-right text-purple-950"></span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500">Lớp học phần:</span>
-              <span id="crew-course" class="font-hud text-pink-700 font-semibold text-right"></span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500">Email:</span>
-              <span id="crew-email" class="font-medium text-right text-purple-700 truncate"></span>
-            </div>
-          </div>
+        <div class="hidden md:flex items-center gap-2 px-4 py-1 border border-pink-200 bg-pink-50/90 rounded-full text-[11px] font-hud text-pink-800">
+          <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+          <span>ALPENGLOW • DIGITAL PORTFOLIO</span>
         </div>
 
-        <div class="hud-panel p-4">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <div class="font-hud text-[9px] text-slate-500">DATA SYNC</div>
-              <div class="font-hud text-sm font-bold text-pink-700">Active • Ready</div>
-            </div>
-            <i data-lucide="sparkles" class="w-6 h-6 text-purple-500 animate-pulse"></i>
-          </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">
-            Mỗi bài thực hành (CNS1–CNS6) được đóng gói thành 1 tệp PDF độc lập và được upload trực tiếp để tiện đối chiếu, tải xuống.
-          </p>
+        <div class="flex items-center gap-2">
+          <button id="toggle-sparkle-btn" type="button" class="px-3 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-medium transition">
+            ✨ <span class="hidden sm:inline">Stardust: Bật</span>
+          </button>
         </div>
-      </aside>
+      </div>
+    </header>
 
+    <!-- BỐ CỤC 3 CỘT -->
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- CỘT TRÁI CỐ ĐỊNH: TIẾN ĐỘ + MỤC LỤC CHÒM SAO -->
+        <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 sticky-rail space-y-4">
+          <div class="hud-panel p-4">
+            <div class="flex items-center justify-between border-b border-pink-100 pb-2 mb-3">
+              <span class="font-hud text-[10px] tracking-widest text-pink-800">MISSION STATUS</span>
+              <span class="text-[11px] font-semibold text-emerald-600">Online</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="bg-pink-50/80 border border-pink-100 p-2.5 text-center rounded-xl">
+                <div class="text-[9px] text-slate-500 uppercase font-hud">Planets</div>
+                <div id="hud-planets-scanned" class="font-hud text-lg font-bold text-pink-700 mt-0.5">00 / 06</div>
+              </div>
+              <div class="bg-purple-50/80 border border-purple-100 p-2.5 text-center rounded-xl">
+                <div class="text-[9px] text-slate-500 uppercase font-hud">Progress</div>
+                <div id="hud-data-percent" class="font-hud text-lg font-bold text-purple-700 mt-0.5">0%</div>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-pink-100 overflow-hidden rounded-full">
+              <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 transition-all duration-500" style="width: 8%;"></div>
+            </div>
+          </div>
+
+          <!-- MỤC LỤC KIỂU DÃY SAO -->
+          <div class="hud-panel p-4">
+            <div class="text-center font-serif-title italic text-purple-900 text-lg mb-3">
+              <span class="text-pink-500 text-sm">✦</span> Mục lục <span class="text-pink-500 text-sm">✦</span>
+            </div>
+            <nav id="nav-container" class="space-y-1"></nav>
+          </div>
+        </aside>
+
+        <!-- CỘT GIỮA: THẺ BÁO CÁO NỔI BẬT HẲN TRÊN NỀN -->
+        <main class="lg:col-span-6 min-w-0 space-y-5">
+          <article id="page-content" class="card-elevated p-6 sm:p-8 lg:p-9 page-fade"></article>
+
+          <div class="hud-panel px-5 py-3.5 flex items-center justify-between gap-3">
+            <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-pink-800 bg-pink-50 border border-pink-200 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Mục trước</span>
+            </button>
+            <span id="page-indicator" class="font-hud text-xs text-purple-700 font-semibold">LOG 1 / 10</span>
+            <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-pink-800 bg-pink-50 border border-pink-200 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
+              <span>Mục tiếp</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </main>
+
+        <!-- CỘT PHẢI CỐ ĐỊNH: ẢNH CHÂN DUNG LỚN + HỒ SƠ SINH VIÊN -->
+        <aside class="lg:col-span-3 sticky-rail space-y-4">
+          <div class="hud-panel p-5">
+            <div class="flex items-center justify-between border-b border-purple-100 pb-2 mb-4">
+              <span class="font-hud text-[10px] tracking-widest text-purple-800">CREW PROFILE</span>
+              <span class="font-hud text-[10px] text-pink-700 font-semibold">No.26040503</span>
+            </div>
+
+            <div class="mb-4 text-center">
+              <div class="w-full max-w-[215px] aspect-[3/4] mx-auto rounded-2xl overflow-hidden border-2 border-white shadow-lg shadow-pink-500/20 bg-pink-50">
+                <img id="crew-avatar" src="./AnhThe.jpg" alt="Ảnh chân dung Lê Khánh Đăng" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/300x400/fce7f3/9d174d?text=AnhThe.jpg';">
+              </div>
+              <div id="crew-name" class="font-serif-title italic font-bold text-purple-950 text-xl mt-3">Lê Khánh Đăng</div>
+              <div class="text-[11px] font-hud text-pink-700 uppercase mt-0.5">Language Explorer</div>
+              <div id="crew-mssv" class="text-xs text-slate-500 mt-0.5">MSSV: 26040503</div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-700 border-t border-purple-100 pt-3">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Chuyên ngành:</span>
+                <span id="crew-major" class="font-semibold text-right text-purple-950"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Khoa:</span>
+                <span id="crew-faculty" class="font-medium text-right text-purple-950"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Đơn vị:</span>
+                <span id="crew-school" class="font-medium text-right text-purple-950"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Lớp học phần:</span>
+                <span id="crew-course" class="font-hud text-pink-700 font-semibold text-right"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Email:</span>
+                <span id="crew-email" class="font-medium text-right text-purple-700 truncate"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-panel p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <div>
+                <div class="font-hud text-[9px] text-slate-500">DATA SYNC</div>
+                <div class="font-hud text-sm font-bold text-pink-700">Active • Ready</div>
+              </div>
+              <i data-lucide="sparkles" class="w-5 h-5 text-purple-500 animate-pulse"></i>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              Mỗi bài thực hành (CNS1–CNS6) được đóng gói thành tệp PDF độc lập và nhúng trực tiếp để tiện đối chiếu.
+            </p>
+          </div>
+        </aside>
+
+      </div>
     </div>
   </div>
 
@@ -290,22 +362,20 @@
         avatarUrl: "./AnhThe.jpg"
       },
 
-      // Khi up video lên Google Drive xong, cậu lấy mã ID trong link rồi dán vào đây nhé!
-      // Ví dụ link: https://drive.google.com/file/d/ABC123XYZ/view?usp=sharing -> ID là "ABC123XYZ"
       groupVideo: {
         code: "MIDTERM PROJECT",
         title: "Video dự án nhóm giữa kỳ",
         subtitle: "Chủ đề: Dùng AI để luyện nói tiếng Anh — Lợi ích và hạn chế",
-        description: "Sản phẩm video tổng hợp của nhóm trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Nhóm 1_lớp QHF11), video được lưu trữ và phát trực tuyến qua Google Drive.",
+        description: "Sản phẩm video tổng hợp của nhóm trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Nhóm 1 — lớp QHF11), video được lưu trữ và phát trực tuyến qua Google Drive.",
         role: "Trưởng nhóm điều phối tiến độ trên Trello, tổng hợp kịch bản trên Google Docs và cả nhóm cùng đồng hành hoàn thiện sản phẩm.",
-        driveFileId: "https://drive.google.com/file/d/1kBH3s0RzhF_1k1Z5S1s_hMXi9-jBAE0v/view?usp=drive_link"
+        driveFileId: "1kBH3s0RzhF_1k1Z5S1s_hMXi9-jBAE0v"
       },
 
       intro: {
         code: "MISSION BRIEFING",
-        title: "Digital Odyssey — Lời mở đầu",
+        title: "Alpenglow — Lời mở đầu",
         subtitle: "NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG AI • LỚP QHF11",
-        portfolioGoals: "Chào mừng bạn đến với Digital Odyssey — Portfolio Kỹ năng số của mình, sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Không gian này được xây dựng như một cuốn nhật ký học thuật trong khuôn khổ học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11), lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF trực tiếp và những bài học rút ra của bản thân.",
+        portfolioGoals: "Chào mừng bạn đến với Alpenglow — Portfolio Kỹ năng số của mình, sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Không gian này được xây dựng như một cuốn nhật ký học thuật trong khuôn khổ học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11), lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF trực tiếp và những bài học rút ra của bản thân.",
         learningGoals: [
           "Rèn thói quen tổ chức tệp tin, thư mục và dữ liệu học tập gọn gàng, an toàn.",
           "Nâng cao kỹ năng tìm kiếm, đánh giá và trích dẫn nguồn học thuật uy tín.",
@@ -439,39 +509,124 @@
       ...PORTFOLIO_DATA.assignments.map(a => ({ id: `bai-${a.id}`, label: a.shortTitle, code: a.id, type: "assignment", data: a })),
       { id: "video", label: "Video dự án nhóm", code: "VID", type: "video" },
       { id: "overview", label: "Kỹ năng & Công cụ", code: "STAT", type: "overview" },
-      { id: "conclusion", label: "Tổng kết", code: "END", type: "conclusion" }
+      { id: "conclusion", label: "Lời kết", code: "END", type: "conclusion" }
     ];
 
     let currentPageIndex = 0;
 
+    /* ===== CANVAS: SAO NHỎ DI CHUYỂN & SAO BĂNG LƯỚT QUA ===== */
+    function initGalaxyCanvas() {
+      const canvas = document.getElementById("galaxy-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h;
+      let stars = [];
+      let shootingStars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < 65; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.9 + 0.6,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: (Math.random() - 0.5) * 0.14,
+          alpha: Math.random() * 0.7 + 0.25,
+          da: (Math.random() - 0.5) * 0.015,
+          color: Math.random() > 0.45 ? "255,255,255" : "244,114,182"
+        });
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * w * 0.7,
+          y: Math.random() * h * 0.35,
+          len: Math.random() * 90 + 70,
+          speed: Math.random() * 5 + 6,
+          alpha: 1
+        });
+      }
+      setInterval(() => {
+        if (Math.random() > 0.25) spawnShootingStar();
+      }, 3600);
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Vẽ sao nhỏ trôi nhẹ
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha += s.da;
+          if (s.alpha <= 0.2 || s.alpha >= 0.95) s.da *= -1;
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          if (s.y < 0) s.y = h;
+          if (s.y > h) s.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+          ctx.fill();
+        }
+
+        // Vẽ sao băng
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+          grad.addColorStop(0, `rgba(255,255,255,${st.alpha})`);
+          grad.addColorStop(0.4, `rgba(244,114,182,${st.alpha * 0.65})`);
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+          ctx.stroke();
+
+          st.x += st.speed;
+          st.y += st.speed * 0.45;
+          st.alpha -= 0.015;
+          if (st.alpha <= 0 || st.x > w + 120 || st.y > h + 120) {
+            shootingStars.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* ===== BỤI SAO THEO CHUỘT ===== */
     let sparkleEnabled = true;
     let lastSparkleTime = 0;
     const SPARKS = ["✦", "✧", "✨", "·"];
     const COLORS = ["#ec4899", "#db2777", "#a855f7", "#f472b6"];
 
-    function spawnSparkle(x, y) {
-      const el = document.createElement("span");
-      el.className = "sparkle-particle";
-      el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.style.fontSize = `${Math.floor(Math.random() * 8) + 9}px`;
-      el.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      el.style.textShadow = `0 0 8px rgba(236, 72, 153, 0.45)`;
-      el.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
-      el.style.setProperty("--dy", `${Math.random() * -32 - 8}px`);
-      el.style.setProperty("--rot", `${(Math.random() - 0.5) * 160}deg`);
-      el.style.setProperty("--dur", `${550 + Math.random() * 400}ms`);
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1000);
-    }
-
     document.addEventListener("mousemove", (e) => {
       if (!sparkleEnabled) return;
       const now = Date.now();
-      if (now - lastSparkleTime < 50) return;
+      if (now - lastSparkleTime < 55) return;
       lastSparkleTime = now;
-      spawnSparkle(e.clientX, e.clientY);
+      const el = document.createElement("span");
+      el.className = "sparkle-particle";
+      el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+      el.style.left = `${e.clientX}px`;
+      el.style.top = `${e.clientY}px`;
+      el.style.fontSize = `${Math.floor(Math.random() * 7) + 9}px`;
+      el.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      el.style.setProperty("--dx", `${(Math.random() - 0.5) * 40}px`);
+      el.style.setProperty("--dy", `${Math.random() * -30 - 8}px`);
+      el.style.setProperty("--rot", `${(Math.random() - 0.5) * 160}deg`);
+      el.style.setProperty("--dur", `${550 + Math.random() * 350}ms`);
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
     });
 
     function showToast(msg) {
@@ -494,16 +649,58 @@
       document.getElementById("crew-email").textContent = s.email;
     }
 
+    /* ===== RENDER MỤC LỤC KIỂU CHÒM SAO ZIC-ZAC ===== */
     function renderNav() {
       const container = document.getElementById("nav-container");
-      container.innerHTML = PAGES.map((p, idx) => `
-        <button type="button" data-index="${idx}" class="nav-planet w-full text-left px-3 py-2 text-xs leading-snug text-slate-700 flex items-center gap-2.5 ${idx === currentPageIndex ? 'active' : ''}">
-          <span class="font-hud text-[10px] text-pink-700 shrink-0 w-9">${p.code}</span>
-          <span class="truncate">${p.label}</span>
-        </button>
-      `).join("");
+      const introActive = currentPageIndex === 0 ? "bg-white border-pink-300 shadow-sm text-pink-800" : "bg-white/60 border-transparent text-slate-700 hover:bg-white/90";
 
-      container.querySelectorAll(".nav-planet").forEach(btn => {
+      const offsets = [8, 22, 10, 24, 9, 20]; // Độ lệch zic-zac của 6 ngôi sao
+      const assignmentItems = PORTFOLIO_DATA.assignments.map((a, i) => {
+        const pageIdx = i + 1;
+        const active = currentPageIndex === pageIdx ? "active" : "";
+        const ml = offsets[i];
+        return `
+          <button type="button" data-index="${pageIdx}" class="nav-star-item ${active}">
+            <span class="star-node" style="margin-left:${ml}px"></span>
+            <span class="font-hud text-[10px] text-pink-600 font-semibold w-5 shrink-0">${a.id}</span>
+            <span class="text-xs italic font-medium text-slate-700 leading-snug">${a.shortTitle}</span>
+          </button>
+        `;
+      }).join("");
+
+      const tailPages = [
+        { idx: 7, label: "Video dự án nhóm", icon: "video" },
+        { idx: 8, label: "Kỹ năng & Công cụ", icon: "sparkles" },
+        { idx: 9, label: "Lời kết", icon: "feather" }
+      ];
+
+      container.innerHTML = `
+        <button type="button" data-index="0" class="w-full text-left px-3.5 py-2.5 rounded-xl border font-serif-title italic font-bold text-base transition ${introActive}">
+          Lời mở đầu
+        </button>
+
+        <div class="pt-3 pb-1 px-1">
+          <div class="font-serif-title italic font-bold text-purple-900 text-sm mb-2">Bài tập thực hành</div>
+          <div class="constellation-list">
+            <svg class="constellation-svg" viewBox="0 0 38 240" preserveAspectRatio="none">
+              <polyline points="14,20 28,60 16,100 30,140 15,180 26,220"
+                fill="none" stroke="rgba(168,85,247,0.38)" stroke-width="1.5" stroke-dasharray="4 4" />
+            </svg>
+            ${assignmentItems}
+          </div>
+        </div>
+
+        <div class="border-t border-purple-100 pt-2.5 space-y-1">
+          ${tailPages.map(tp => `
+            <button type="button" data-index="${tp.idx}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition ${currentPageIndex === tp.idx ? 'bg-pink-100/80 text-pink-900 font-semibold' : 'text-slate-700 hover:bg-white/80'}">
+              <i data-lucide="${tp.icon}" class="w-3.5 h-3.5 text-purple-600"></i>
+              <span>${tp.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("button[data-index]").forEach(btn => {
         btn.addEventListener("click", () => {
           goToPage(Number(btn.getAttribute("data-index")));
           if (window.innerWidth < 1024) {
@@ -526,20 +723,20 @@
     function renderIntroPage() {
       const d = PORTFOLIO_DATA.intro;
       return `
-        <div class="border-b border-pink-200 pb-4 mb-6">
+        <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${d.code}</div>
-          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
+          <h1 class="font-serif-title italic text-3xl sm:text-4xl font-bold text-odyssey">${d.title}</h1>
           <p class="text-xs text-slate-500 mt-1.5 font-medium">${d.subtitle}</p>
         </div>
 
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">${d.portfolioGoals}</p>
 
-        <div class="bg-pink-50/70 border border-pink-200 p-5 rounded-sm">
-          <h2 class="font-hud text-xs text-pink-800 tracking-wider mb-3.5">MỤC TIÊU HỌC TẬP</h2>
+        <div class="bg-pink-50/70 border border-pink-100 p-5 rounded-2xl">
+          <h2 class="font-serif-title italic font-bold text-lg text-pink-800 mb-3.5">Mục tiêu học tập</h2>
           <ul class="space-y-3 text-sm text-slate-700">
             ${d.learningGoals.map(g => `
               <li class="flex items-start gap-2.5 leading-relaxed">
-                <span class="text-purple-600 font-bold mt-0.5">▹</span>
+                <span class="text-purple-600 font-bold mt-0.5">✦</span>
                 <span>${g}</span>
               </li>
             `).join("")}
@@ -550,15 +747,15 @@
 
     function renderAssignmentPage(a) {
       return `
-        <div class="border-b border-pink-200 pb-4 mb-6">
+        <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${a.planet}</div>
-          <h1 class="text-xl sm:text-2xl font-bold text-odyssey leading-snug">${a.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey leading-snug">${a.title}</h1>
         </div>
 
         <div class="space-y-6">
-          <section class="bg-pink-50/55 border border-pink-200 p-5 rounded-sm">
+          <section class="bg-pink-50/55 border border-pink-100 p-5 rounded-2xl">
             <h2 class="font-hud text-xs text-pink-800 tracking-wider mb-3">I. TÓM TẮT NỘI DUNG THỰC HIỆN</h2>
-            <p class="text-sm text-purple-950 bg-white/80 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-4 shadow-sm">
+            <p class="text-sm text-purple-950 bg-white border-l-4 border-pink-500 pl-3.5 py-2.5 mb-4 rounded-r-lg shadow-sm">
               <strong>Mục tiêu:</strong> ${a.objective}
             </p>
             <ul class="space-y-2 text-sm text-slate-700 mb-4">
@@ -569,29 +766,29 @@
                 </li>
               `).join("")}
             </ul>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-pink-200/70">
-              ${a.tools.map(t => `<span class="px-2.5 py-1 text-[11px] font-medium bg-white border border-purple-200 text-purple-800 rounded-sm">${t}</span>`).join("")}
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-pink-100">
+              ${a.tools.map(t => `<span class="px-3 py-1 text-[11px] font-medium bg-white border border-purple-200 text-purple-800 rounded-full">${t}</span>`).join("")}
             </div>
           </section>
 
-          <section class="bg-purple-50/50 border border-purple-200 p-4 sm:p-5 rounded-sm">
+          <section class="bg-purple-50/50 border border-purple-100 p-4 sm:p-5 rounded-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
               <h2 class="font-hud text-xs text-purple-800 tracking-wider">II. SẢN PHẨM THỰC HÀNH (PDF)</h2>
               <div class="flex flex-wrap gap-2">
-                <a href="${a.pdfUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white hover:bg-purple-50 border border-purple-300 text-purple-800 transition">
+                <a href="${a.pdfUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-purple-50 border border-purple-200 text-purple-800 transition">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở tab mới
                 </a>
-                <a href="${a.pdfUrl}" download class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
+                <a href="${a.pdfUrl}" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải PDF
                 </a>
               </div>
             </div>
-            <div class="border border-pink-200 bg-white overflow-hidden rounded-sm">
+            <div class="border border-pink-100 bg-white overflow-hidden rounded-xl shadow-inner">
               <iframe src="${a.pdfUrl}" class="w-full h-[540px] sm:h-[640px]" title="PDF Bài ${a.id}"></iframe>
             </div>
           </section>
 
-          <section class="bg-white/80 border border-pink-200 p-5 rounded-sm">
+          <section class="bg-white border border-pink-100 p-5 rounded-2xl shadow-sm">
             <h2 class="font-hud text-xs text-pink-800 tracking-wider mb-2">III. BÀI HỌC RÚT RA</h2>
             <p class="text-sm text-slate-700 italic leading-relaxed">"${a.reflection}"</p>
           </section>
@@ -601,49 +798,38 @@
 
     function renderVideoPage() {
       const v = PORTFOLIO_DATA.groupVideo;
-      const isPlaceholder = v.driveFileId.includes("DÁN_MÃ_ID");
       const previewUrl = `https://drive.google.com/file/d/${v.driveFileId}/preview`;
       const viewUrl = `https://drive.google.com/file/d/${v.driveFileId}/view`;
 
       return `
-        <div class="border-b border-pink-200 pb-4 mb-6">
+        <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${v.code}</div>
-          <h1 class="text-xl sm:text-2xl font-bold text-odyssey leading-snug">${v.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey leading-snug">${v.title}</h1>
           <p class="text-xs text-slate-500 mt-1 font-medium">${v.subtitle}</p>
         </div>
 
         <p class="text-sm text-slate-700 leading-relaxed mb-4">${v.description}</p>
-        <p class="text-sm text-purple-950 bg-pink-50/75 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-5">
+        <p class="text-sm text-purple-950 bg-pink-50/75 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-5 rounded-r-lg">
           <strong>Vai trò của mình:</strong> ${v.role}
         </p>
 
-        ${isPlaceholder ? `
-          <div class="bg-purple-50/70 border border-dashed border-purple-300 p-6 text-center rounded-sm">
-            <i data-lucide="video" class="w-10 h-10 text-purple-500 mx-auto mb-2"></i>
-            <p class="text-sm font-medium text-purple-900">Chưa gắn link Google Drive</p>
-            <p class="text-xs text-slate-600 mt-1">
-              Khi up video lên Google Drive xong (chế độ <em>Bất kỳ ai có đường liên kết</em>), cậu dán mã ID vào biến <code>driveFileId</code> trong <code>index.html</code> là video sẽ phát trực tiếp tại đây!
-            </p>
-          </div>
-        ` : `
-          <div class="flex justify-end mb-3">
-            <a href="${viewUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở trên Google Drive
-            </a>
-          </div>
-          <div class="border border-pink-200 bg-black rounded-sm overflow-hidden aspect-video">
-            <iframe src="${previewUrl}" class="w-full h-full" allow="autoplay" allowfullscreen title="Video dự án nhóm"></iframe>
-          </div>
-        `}
+        <div class="flex justify-end mb-3">
+          <a href="${viewUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở trên Google Drive
+          </a>
+        </div>
+        <div class="border border-pink-200 bg-black rounded-2xl overflow-hidden aspect-video shadow-md">
+          <iframe src="${previewUrl}" class="w-full h-full" allow="autoplay" allowfullscreen title="Video dự án nhóm"></iframe>
+        </div>
       `;
     }
 
     function renderOverviewPage() {
       const d = PORTFOLIO_DATA.overview;
       return `
-        <div class="border-b border-pink-200 pb-4 mb-6">
+        <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${d.code}</div>
-          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
         </div>
 
         <div class="space-y-5 mb-7">
@@ -663,10 +849,10 @@
         <div class="space-y-4">
           <h2 class="font-hud text-xs text-purple-800 tracking-wider">CÔNG CỤ ĐÃ SỬ DỤNG TRONG 6 BÀI</h2>
           ${d.toolGroups.map(g => `
-            <div class="bg-pink-50/55 border border-pink-200 p-4 rounded-sm">
+            <div class="bg-pink-50/55 border border-pink-100 p-4 rounded-2xl">
               <div class="text-xs font-semibold text-pink-800 mb-2">${g.name}</div>
               <div class="flex flex-wrap gap-2">
-                ${g.items.map(item => `<span class="px-2.5 py-1 text-xs bg-white border border-purple-200 text-purple-900 rounded-sm">${item}</span>`).join("")}
+                ${g.items.map(item => `<span class="px-3 py-1 text-xs bg-white border border-purple-200 text-purple-900 rounded-full">${item}</span>`).join("")}
               </div>
             </div>
           `).join("")}
@@ -677,14 +863,14 @@
     function renderConclusionPage() {
       const d = PORTFOLIO_DATA.conclusion;
       return `
-        <div class="border-b border-pink-200 pb-4 mb-6">
+        <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${d.code}</div>
-          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
         </div>
 
         <div class="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
           <p>${d.thankYou}</p>
-          <div class="bg-pink-50/70 border-l-4 border-pink-500 p-4 text-sm text-purple-950">
+          <div class="bg-pink-50/70 border-l-4 border-pink-500 p-4 rounded-r-xl text-sm text-purple-950">
             ${d.highlights}
           </div>
           <p>${d.futurePlan}</p>
@@ -722,8 +908,20 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      initGalaxyCanvas();
       hydrateCrew();
       renderCurrentPage();
+
+      document.getElementById("enter-portfolio-btn").addEventListener("click", () => {
+        document.getElementById("cover-screen").classList.add("hidden");
+        document.getElementById("portfolio-app").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("back-to-cover-btn").addEventListener("click", () => {
+        document.getElementById("portfolio-app").classList.add("hidden");
+        document.getElementById("cover-screen").classList.remove("hidden");
+      });
 
       document.getElementById("prev-btn").addEventListener("click", () => goToPage(currentPageIndex - 1));
       document.getElementById("next-btn").addEventListener("click", () => goToPage(currentPageIndex + 1));
