@@ -28,14 +28,27 @@
       color: #2e1042;
       background-color: var(--bg-rose-galaxy);
       background-image:
-        radial-gradient(circle at 12% 16%, rgba(244, 114, 182, 0.52) 0%, transparent 40%),
-        radial-gradient(circle at 86% 14%, rgba(192, 132, 252, 0.46) 0%, transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(251, 207, 232, 0.72) 0%, transparent 46%),
-        radial-gradient(circle at 76% 62%, rgba(167, 139, 250, 0.34) 0%, transparent 38%),
-        radial-gradient(circle at 22% 72%, rgba(249, 168, 212, 0.42) 0%, transparent 36%);
+        radial-gradient(ellipse at 18% 20%, rgba(244, 114, 182, 0.48) 0%, transparent 45%),
+        radial-gradient(ellipse at 82% 16%, rgba(192, 132, 252, 0.44) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 85%, rgba(251, 207, 232, 0.68) 0%, transparent 50%),
+        radial-gradient(ellipse at 74% 62%, rgba(167, 139, 250, 0.34) 0%, transparent 40%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.35) 0%, transparent 35%, rgba(232, 121, 249, 0.16) 65%, transparent 100%);
       background-attachment: fixed;
       min-height: 100vh;
       overflow-x: clip;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    /* ===== CHẾ ĐỘ DARK: BẦU TRỜI ĐÊM SPACE SOUL ===== */
+    body.dark-mode {
+      color: #f3e8ff;
+      background-color: #090616;
+      background-image:
+        radial-gradient(ellipse at 15% 22%, rgba(236, 72, 153, 0.28) 0%, transparent 45%),
+        radial-gradient(ellipse at 84% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 46%),
+        radial-gradient(ellipse at 52% 82%, rgba(168, 85, 247, 0.32) 0%, transparent 52%),
+        radial-gradient(ellipse at 76% 64%, rgba(244, 114, 182, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, #120b2d 0%, #070412 100%);
     }
 
     .font-hud { font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em; }
@@ -51,26 +64,80 @@
     }
 
     .card-elevated {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow:
         0 20px 50px rgba(157, 23, 77, 0.14),
         0 4px 16px rgba(126, 34, 206, 0.08);
       border-radius: 22px;
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    body.dark-mode .card-elevated {
+      background: rgba(18, 13, 38, 0.78);
+      border-color: rgba(192, 132, 252, 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(168, 85, 247, 0.18);
     }
 
     .hud-panel {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
         0 14px 34px rgba(157, 23, 77, 0.10),
         0 2px 10px rgba(126, 34, 206, 0.06);
       border-radius: 20px;
       position: relative;
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    body.dark-mode .hud-panel {
+      background: rgba(18, 13, 38, 0.72);
+      border-color: rgba(192, 132, 252, 0.24);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(236, 72, 153, 0.10);
+    }
+
+    /* Chỉnh màu chữ tự động sáng rõ khi bật Dark Mode */
+    body.dark-mode header {
+      background: rgba(12, 8, 28, 0.78) !important;
+      border-color: rgba(192, 132, 252, 0.22) !important;
+    }
+    body.dark-mode .text-odyssey {
+      background: linear-gradient(120deg, #f9a8d4 0%, #f472b6 48%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600,
+    body.dark-mode .text-purple-950,
+    body.dark-mode .text-purple-900,
+    body.dark-mode .text-purple-800 {
+      color: #e9d5ff !important;
+    }
+    body.dark-mode .text-slate-500 {
+      color: #c4b5fd !important;
+    }
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/85,
+    body.dark-mode .bg-white\/60 {
+      background: rgba(30, 22, 58, 0.68) !important;
+      border-color: rgba(192, 132, 252, 0.28) !important;
+      color: #f3e8ff !important;
+    }
+    body.dark-mode .bg-pink-50\/70,
+    body.dark-mode .bg-pink-50\/80,
+    body.dark-mode .bg-pink-50\/55,
+    body.dark-mode .bg-purple-50\/80,
+    body.dark-mode .bg-purple-50\/50 {
+      background: rgba(46, 24, 78, 0.45) !important;
+      border-color: rgba(236, 72, 153, 0.22) !important;
     }
 
     /* Chỉnh thêm padding dưới để chữ g, p, y không bao giờ bị cắt nét */
@@ -84,7 +151,7 @@
       line-height: 1.28;
     }
 
-    /* ===== MỤC LỤC HÀNH TINH VIỀN MẢNH PHÁT QUANG ===== */
+    /* ===== ICON VIỀN MẢNH PHÁT QUANG (DÙNG CHUNG CHO HÀNH TINH & NÚT SÁNG/TỐI) ===== */
     .constellation-list {
       position: relative;
     }
@@ -128,6 +195,12 @@
       box-shadow: 0 0 8px rgba(192, 132, 252, 0.35);
       transition: all 0.25s ease;
     }
+    body.dark-mode .planet-badge {
+      background: rgba(28, 19, 54, 0.9);
+      border-color: rgba(232, 121, 249, 0.55);
+      color: #f0abfc;
+      box-shadow: 0 0 10px rgba(232, 121, 249, 0.32);
+    }
     .nav-star-item:hover .planet-badge {
       border-color: #ec4899;
       color: #db2777;
@@ -142,6 +215,35 @@
       box-shadow:
         0 0 12px rgba(236, 72, 153, 0.75),
         0 0 22px rgba(168, 85, 247, 0.45);
+    }
+
+    /* Nút chuyển Sáng/Tối mang đúng phong cách vòng hành tinh phát quang */
+    .theme-orb-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(192, 132, 252, 0.65);
+      color: #9333ea;
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
+      transition: all 0.28s ease;
+    }
+    .theme-orb-btn:hover {
+      border-color: #ec4899;
+      color: #db2777;
+      transform: scale(1.1);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.6);
+    }
+    body.dark-mode .theme-orb-btn {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(147, 51, 234, 0.9));
+      border-color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      box-shadow:
+        0 0 12px rgba(236, 72, 153, 0.75),
+        0 0 22px rgba(165, 243, 252, 0.38);
     }
 
     @media (min-width: 1024px) {
@@ -175,25 +277,31 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(247, 228, 242, 0.8); }
+    body.dark-mode::-webkit-scrollbar-track { background: #090616; }
     ::-webkit-scrollbar-thumb { background: rgba(219, 39, 119, 0.38); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(126, 34, 206, 0.55); }
   </style>
 </head>
 <body class="antialiased selection:bg-pink-200 selection:text-fuchsia-950">
 
-  <!-- NỀN SAO DI CHUYỂN & SAO BĂNG -->
+  <!-- NỀN SAO DI CHUYỂN, VỆT TINH TÚ & SAO BĂNG -->
   <canvas id="galaxy-canvas"></canvas>
 
   <!-- =============================================================== -->
   <!-- TRANG BÌA CHÀO ĐÓN (LANDING COVER)                              -->
   <!-- =============================================================== -->
   <section id="cover-screen" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <!-- Nút đổi Sáng/Tối ở góc trên bên phải trang bìa -->
+    <button type="button" class="toggle-theme-btn theme-orb-btn fixed top-5 right-5 z-30" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+
     <div class="card-elevated max-w-xl w-full p-8 sm:p-11 text-center page-fade">
       <p class="text-xs text-purple-700/80 italic mb-2">✦ Chào mừng bạn ghé thăm không gian số của mình</p>
       <p class="text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase">Đại học Quốc gia Hà Nội</p>
       <p class="text-[11px] tracking-[0.14em] text-slate-500 uppercase mt-0.5">Trường Đại học Ngoại ngữ</p>
 
-      <!-- Logo VNU (tự động dùng ./logo-vnu.png nếu cậu up lên repo, hoặc hiện huy hiệu VNU gọn đẹp) -->
+      <!-- Logo VNU (tự động dùng ./logo-vnu.png nếu up lên repo, hoặc hiện huy hiệu VNU gọn đẹp) -->
       <div class="flex items-center justify-center gap-3 mt-4 mb-2">
         <img src="./logo-vnu.png" alt="Logo VNU" class="h-11 object-contain"
              onerror="this.style.display='none'; document.getElementById('vnu-fallback-cover').classList.remove('hidden');">
@@ -230,7 +338,7 @@
   <div id="portfolio-app" class="hidden relative z-10">
 
     <!-- HEADER CỐ ĐỊNH TRÊN CÙNG -->
-    <header class="sticky top-0 z-40 h-16 bg-white/80 backdrop-blur-md border-b border-white/90 shadow-sm shadow-pink-500/10">
+    <header class="sticky top-0 z-40 h-16 bg-white/80 backdrop-blur-md border-b border-white/90 shadow-sm shadow-pink-500/10 transition-colors duration-300">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-full flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-pink-300 text-pink-700" aria-label="Mở mục lục">
@@ -251,7 +359,11 @@
           <span class="text-[11px] font-hud text-pink-800">DIGITAL PORTFOLIO</span>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Nút chuyển Light/Dark kiểu icon hành tinh viền phát quang -->
+          <button type="button" class="toggle-theme-btn theme-orb-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
           <button id="toggle-sparkle-btn" type="button" class="px-3 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-medium transition">
             ✨ <span class="hidden sm:inline">Stardust: Bật</span>
           </button>
@@ -376,6 +488,9 @@
   </div>
 
   <script>
+    const ICON_MOON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const ICON_SUN = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+
     const PORTFOLIO_DATA = {
       student: {
         name: "Lê Khánh Đăng",
@@ -400,7 +515,8 @@
         code: "MISSION BRIEFING",
         title: "Alpenglow — Lời mở đầu",
         subtitle: "NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG AI • LỚP QHF11",
-        portfolioGoals: "Chào mừng bạn đến với Alpenglow — không gian Portfolio Kỹ năng số của mình, Lê Khánh Đăng, sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Trong tự nhiên, 'Alpenglow' là khoảnh khắc ánh rạng đông hay hoàng hôn hồng tím dịu dàng phủ lên đỉnh núi cao — một vẻ đẹp hoang sơ, tự tại nhưng đầy sức sống, và cũng tình cờ đồng điệu với ý nghĩa 'ánh đèn ngày hội' trong tên của mình. Ngoài giờ học, mình thích tìm hiểu về ngôn ngữ, khám phá những góc nhìn mới qua sách vở, thiên nhiên và các sản phẩm sáng tạo số. Vì thế, mình xây dựng Alpenglow như một cuốn nhật ký học thuật nhỏ trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11) — nơi lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF, ghi lại hành trình mình từ từ làm quen, thử nghiệm và trưởng thành cùng công nghệ.",        learningGoals: [
+        portfolioGoals: "Chào mừng bạn đến với Alpenglow — không gian Portfolio Kỹ năng số của mình, Lê Khánh Đăng, sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Trong tự nhiên, 'Alpenglow' là khoảnh khắc ánh rạng đông hay hoàng hôn hồng tím dịu dàng phủ lên đỉnh núi cao — một vẻ đẹp hoang sơ, tự tại nhưng đầy sức sống, và cũng tình cờ đồng điệu với ý nghĩa 'ánh đèn ngày hội' trong tên của mình. Ngoài giờ học, mình thích tìm hiểu về ngôn ngữ, khám phá những góc nhìn mới qua sách vở, thiên nhiên và các sản phẩm sáng tạo số. Vì thế, mình xây dựng Alpenglow như một cuốn nhật ký học thuật nhỏ trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11) — nơi lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF, ghi lại hành trình mình từ từ làm quen, thử nghiệm và trưởng thành cùng công nghệ.",
+        learningGoals: [
           "Rèn thói quen tổ chức tệp tin, thư mục và dữ liệu học tập gọn gàng, an toàn.",
           "Nâng cao kỹ năng tìm kiếm, đánh giá và trích dẫn nguồn học thuật uy tín.",
           "Làm chủ kỹ thuật viết Prompt để giao tiếp hiệu quả với các mô hình ngôn ngữ lớn.",
@@ -530,8 +646,8 @@
         title: "Tổng kết & Định hướng tương lai",
         thankYou: "Khép lại hành trình Alpenglow này, em xin gửi lời cảm ơn chân thành tới Đại học Quốc gia Hà Nội (VNU) và Trường Đại học Ngoại ngữ (ULIS) đã đưa học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo vào chương trình giảng dạy, tạo cơ hội cho sinh viên được tiếp cận bài bản với công nghệ và AI ngay từ năm nhất. Em cũng xin tri ân các thầy cô đã tận tình hướng dẫn, giải đáp và đồng hành cùng chúng em trong suốt quá trình học tập. Điều giá trị nhất em nhận được không chỉ là một sản phẩm lưu trữ hoàn chỉnh, mà là sự chuyển dịch rõ rệt trong tư duy công nghệ: từ một người dùng internet theo thói quen, em đã biết tổ chức dữ liệu khoa học, chọn lọc thông tin và xem Trí tuệ nhân tạo như một cộng sự đắc lực thay vì công cụ làm thay.",
         highlights: "Trong suốt 6 bài thực hành, em tâm đắc nhất với kỹ năng viết câu lệnh (Prompt Engineering) theo khung C-A-R-E và việc xây dựng bộ 6 nguyên tắc đạo đức khi dùng AI. Chúng giúp em nhận ra rằng sức mạnh thực sự của công nghệ nằm ở khả năng đặt câu hỏi đúng và tư duy phản biện của con người.",
-futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp hỗ trợ em trong các học phần chuyên ngành tại Khoa Ngôn ngữ và Văn hóa Anh — từ việc sắp xếp kho tài liệu tiếng Anh và học liệu tham khảo khoa học, cộng tác trực tuyến hiệu quả trong các dự án dịch thuật/thuyết trình, cho đến việc khai thác AI như một trợ lý ngôn ngữ thông minh nhưng vẫn giữ vững liêm chính học thuật."
-     }
+        futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp hỗ trợ em trong các học phần chuyên ngành tại Khoa Ngôn ngữ và Văn hóa Anh — từ việc sắp xếp kho tài liệu tiếng Anh và học liệu tham khảo khoa học, cộng tác trực tuyến hiệu quả trong các dự án dịch thuật/thuyết trình, cho đến việc khai thác AI như một trợ lý ngôn ngữ thông minh nhưng vẫn giữ vững liêm chính học thuật."
+      }
     };
 
     const PAGES = [
@@ -550,6 +666,7 @@ futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp h�
       let w, h;
       let stars = [];
       let shootingStars = [];
+      let nebulae = [];
 
       function resize() {
         w = canvas.width = window.innerWidth;
@@ -558,60 +675,129 @@ futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp h�
       resize();
       window.addEventListener("resize", resize);
 
-      for (let i = 0; i < 65; i++) {
+      const darkPalette = ["255,255,255", "165,243,252", "244,114,182", "216,180,254", "253,230,138"];
+      const lightPalette = ["255,255,255", "244,114,182", "192,132,252", "251,207,232"];
+
+      for (let i = 0; i < 160; i++) {
+        const depth = Math.random();
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.9 + 0.6,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: (Math.random() - 0.5) * 0.14,
-          alpha: Math.random() * 0.7 + 0.25,
-          da: (Math.random() - 0.5) * 0.015,
-          color: Math.random() > 0.45 ? "255,255,255" : "244,114,182"
+          r: depth * 2.1 + 0.4,
+          vx: (Math.random() - 0.5) * (0.04 + depth * 0.14),
+          vy: (Math.random() - 0.5) * (0.04 + depth * 0.14),
+          alpha: Math.random() * 0.65 + 0.3,
+          da: (Math.random() - 0.5) * 0.02,
+          depth,
+          colorIdx: Math.floor(Math.random() * 5),
+          twinkleCross: depth > 0.86
+        });
+      }
+
+      for (let i = 0; i < 4; i++) {
+        nebulae.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 260 + 220,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.12
         });
       }
 
       function spawnShootingStar() {
+        const isDark = document.body.classList.contains("dark-mode");
         shootingStars.push({
-          x: Math.random() * w * 0.7,
+          x: Math.random() * w * 0.8,
           y: Math.random() * h * 0.35,
-          len: Math.random() * 90 + 70,
-          speed: Math.random() * 5 + 6,
-          alpha: 1
+          len: Math.random() * 110 + 80,
+          speed: Math.random() * 5 + 7,
+          alpha: 1,
+          tint: isDark
+            ? (Math.random() > 0.5 ? "165,243,252" : "244,114,182")
+            : "244,114,182"
         });
       }
       setInterval(() => {
-        if (Math.random() > 0.25) spawnShootingStar();
-      }, 3600);
+        const chance = document.body.classList.contains("dark-mode") ? 0.15 : 0.35;
+        if (Math.random() > chance) spawnShootingStar();
+      }, 2800);
+
+      function drawCrossStar(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = `rgba(${color}, ${alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 3.2);
+        ctx.quadraticCurveTo(0, 0, size * 3.2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size * 3.2);
+        ctx.quadraticCurveTo(0, 0, -size * 3.2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size * 3.2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       function draw() {
+        const isDark = document.body.classList.contains("dark-mode");
         ctx.clearRect(0, 0, w, h);
 
-        for (const s of stars) {
+        for (const n of nebulae) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -n.r) n.x = w + n.r;
+          if (n.x > w + n.r) n.x = -n.r;
+          if (n.y < -n.r) n.y = h + n.r;
+          if (n.y > h + n.r) n.y = -n.r;
+
+          const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+          if (isDark) {
+            g.addColorStop(0, "rgba(168, 85, 247, 0.14)");
+            g.addColorStop(0.5, "rgba(236, 72, 153, 0.06)");
+            g.addColorStop(1, "rgba(0, 0, 0, 0)");
+          } else {
+            g.addColorStop(0, "rgba(255, 255, 255, 0.34)");
+            g.addColorStop(0.5, "rgba(232, 121, 249, 0.12)");
+            g.addColorStop(1, "rgba(255, 255, 255, 0)");
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = 0; i < stars.length; i++) {
+          if (!isDark && i > 95) continue;
+          const s = stars[i];
           s.x += s.vx;
           s.y += s.vy;
           s.alpha += s.da;
-          if (s.alpha <= 0.2 || s.alpha >= 0.95) s.da *= -1;
+          if (s.alpha <= 0.18 || s.alpha >= 0.98) s.da *= -1;
           if (s.x < 0) s.x = w;
           if (s.x > w) s.x = 0;
           if (s.y < 0) s.y = h;
           if (s.y > h) s.y = 0;
 
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
-          ctx.fill();
+          const pal = isDark ? darkPalette : lightPalette;
+          const color = pal[s.colorIdx % pal.length];
+
+          if (s.twinkleCross) {
+            drawCrossStar(s.x, s.y, s.r, color, isDark ? s.alpha : s.alpha * 0.7);
+          } else {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color}, ${isDark ? s.alpha : s.alpha * 0.8})`;
+            ctx.fill();
+          }
         }
 
         for (let i = shootingStars.length - 1; i >= 0; i--) {
           const st = shootingStars[i];
           const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
           grad.addColorStop(0, `rgba(255,255,255,${st.alpha})`);
-          grad.addColorStop(0.4, `rgba(244,114,182,${st.alpha * 0.65})`);
+          grad.addColorStop(0.35, `rgba(${st.tint},${st.alpha * 0.75})`);
           grad.addColorStop(1, "rgba(255,255,255,0)");
 
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = isDark ? 2.4 : 2;
           ctx.beginPath();
           ctx.moveTo(st.x, st.y);
           ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
@@ -620,7 +806,7 @@ futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp h�
           st.x += st.speed;
           st.y += st.speed * 0.45;
           st.alpha -= 0.015;
-          if (st.alpha <= 0 || st.x > w + 120 || st.y > h + 120) {
+          if (st.alpha <= 0 || st.x > w + 140 || st.y > h + 140) {
             shootingStars.splice(i, 1);
           }
         }
@@ -932,6 +1118,12 @@ futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp h�
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function updateThemeIcons(isDark) {
+      document.querySelectorAll(".toggle-theme-btn").forEach(btn => {
+        btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       initGalaxyCanvas();
       hydrateCrew();
@@ -955,12 +1147,20 @@ futurePlan: "Những kỹ năng số này sẽ là nền tảng trực tiếp h�
         document.getElementById("left-sidebar").classList.toggle("hidden");
       });
 
+      document.querySelectorAll(".toggle-theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isDark = document.body.classList.toggle("dark-mode");
+          updateThemeIcons(isDark);
+          showToast(isDark ? "Đã chuyển sang bầu trời đêm Space Soul" : "Đã chuyển về ánh sáng Alpenglow");
+        });
+      });
+
       const spBtn = document.getElementById("toggle-sparkle-btn");
       spBtn.addEventListener("click", () => {
         sparkleEnabled = !sparkleEnabled;
         const lbl = spBtn.querySelector("span");
         if (lbl) lbl.textContent = sparkleEnabled ? "Stardust: Bật" : "Stardust: Tắt";
-        showToast(sparkleEnabled ? "Đã bật hiệu ứng bụi sao hồng ✨" : "Đã tắt hiệu ứng chuột");
+        showToast(sparkleEnabled ? "Đã bật hiệu ứng bụi sao hồng" : "Đã tắt hiệu ứng chuột");
       });
     });
   </script>
