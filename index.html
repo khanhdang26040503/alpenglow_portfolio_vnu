@@ -41,7 +41,6 @@
     .font-hud { font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em; }
     .font-serif-title { font-family: 'Playfair Display', serif; }
 
-    /* ===== LỚP BẦU TRỜI SAO & SAO BĂNG ===== */
     #galaxy-canvas {
       position: fixed;
       inset: 0;
@@ -51,7 +50,6 @@
       z-index: 0;
     }
 
-    /* Các thẻ nổi bật rõ rệt trên nền thiên hà hồng */
     .card-elevated {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(18px);
@@ -75,33 +73,30 @@
       position: relative;
     }
 
+    /* Chỉnh thêm padding dưới để chữ g, p, y không bao giờ bị cắt nét */
     .text-odyssey {
       background: linear-gradient(120deg, #9d174d 0%, #db2777 50%, #7e22ce 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      display: inline-block;
+      padding-bottom: 0.16em;
+      padding-right: 0.06em;
+      line-height: 1.28;
     }
 
-    /* ===== MỤC LỤC DÃY SAO ZIC-ZAC ===== */
+    /* ===== MỤC LỤC HÀNH TINH ZIC-ZAC THẲNG HÀNG ===== */
     .constellation-list {
       position: relative;
-      padding: 6px 0;
-    }
-    .constellation-svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 38px;
-      height: 100%;
-      pointer-events: none;
     }
     .nav-star-item {
       position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 42px 24px 1fr;
       align-items: center;
-      gap: 10px;
+      column-gap: 6px;
       width: 100%;
       text-align: left;
-      padding: 9px 10px 9px 0;
+      padding: 8px 10px 8px 4px;
       border-radius: 12px;
       transition: all 0.22s ease;
     }
@@ -111,25 +106,27 @@
     .nav-star-item.active {
       background: linear-gradient(90deg, rgba(236, 72, 153, 0.16) 0%, rgba(192, 132, 252, 0.08) 100%);
     }
-    .star-node {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: #e9d5ff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.35);
-      transition: all 0.25s ease;
-      flex-shrink: 0;
+    .planet-track {
+      position: relative;
+      width: 42px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+    .planet-badge {
       position: relative;
       z-index: 2;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 1px 2px rgba(126, 34, 206, 0.25));
     }
-    .nav-star-item.active .star-node {
-      background: linear-gradient(135deg, #ec4899, #9333ea);
+    .nav-star-item.active .planet-badge {
       transform: scale(1.25);
-      box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
+      filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.75));
     }
-    .nav-star-item:hover .star-node {
-      background: #f472b6;
+    .nav-star-item:hover .planet-badge {
+      transform: scale(1.18);
     }
 
     @media (min-width: 1024px) {
@@ -149,7 +146,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hiệu ứng bụi sao theo chuột */
     .sparkle-particle {
       position: fixed;
       pointer-events: none;
@@ -182,9 +178,20 @@
       <p class="text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase">Đại học Quốc gia Hà Nội</p>
       <p class="text-[11px] tracking-[0.14em] text-slate-500 uppercase mt-0.5">Trường Đại học Ngoại ngữ</p>
 
-      <div class="my-7">
-        <h1 class="font-serif-title italic text-5xl sm:text-6xl font-bold text-odyssey leading-tight">Alpenglow</h1>
-        <p class="text-sm sm:text-base text-slate-600 italic mt-2">
+      <!-- Logo VNU (tự động dùng ./logo-vnu.png nếu cậu up lên repo, hoặc hiện huy hiệu VNU gọn đẹp) -->
+      <div class="flex items-center justify-center gap-3 mt-4 mb-2">
+        <img src="./logo-vnu.png" alt="Logo VNU" class="h-11 object-contain"
+             onerror="this.style.display='none'; document.getElementById('vnu-fallback-cover').classList.remove('hidden');">
+        <div id="vnu-fallback-cover" class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 font-bold text-xs tracking-wider shadow-sm">
+          <span>VNU</span>
+          <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
+          <span>ULIS</span>
+        </div>
+      </div>
+
+      <div class="my-5">
+        <h1 class="font-serif-title italic text-5xl sm:text-6xl font-bold text-odyssey">Alpenglow</h1>
+        <p class="text-sm sm:text-base text-slate-600 italic mt-1">
           Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
         </p>
       </div>
@@ -215,14 +222,18 @@
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <button id="back-to-cover-btn" type="button" class="text-left group">
-            <div class="font-serif-title italic font-bold text-xl text-odyssey leading-none">Alpenglow</div>
-            <div class="text-[10px] tracking-[0.14em] text-purple-700/85 uppercase mt-0.5 font-medium">Lê Khánh Đăng • QHF11</div>
+            <div class="font-serif-title italic font-bold text-xl text-odyssey leading-none !pb-0.5">Alpenglow</div>
+            <div class="text-[10px] tracking-[0.14em] text-purple-700/85 uppercase font-medium">Lê Khánh Đăng • QHF11</div>
           </button>
         </div>
 
-        <div class="hidden md:flex items-center gap-2 px-4 py-1 border border-pink-200 bg-pink-50/90 rounded-full text-[11px] font-hud text-pink-800">
-          <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-          <span>ALPENGLOW • DIGITAL PORTFOLIO</span>
+        <!-- Logo VNU ở giữa header -->
+        <div class="hidden md:flex items-center gap-2.5 px-4 py-1 border border-pink-200 bg-white/85 rounded-full shadow-sm">
+          <img src="./logo-vnu.png" alt="Logo VNU" class="h-6 object-contain"
+               onerror="this.style.display='none'; document.getElementById('vnu-fallback-header').classList.remove('hidden');">
+          <span id="vnu-fallback-header" class="hidden text-[11px] font-bold text-emerald-700 tracking-wider">VNU • ULIS</span>
+          <span class="w-px h-3.5 bg-pink-200"></span>
+          <span class="text-[11px] font-hud text-pink-800">DIGITAL PORTFOLIO</span>
         </div>
 
         <div class="flex items-center gap-2">
@@ -237,7 +248,7 @@
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- CỘT TRÁI CỐ ĐỊNH: TIẾN ĐỘ + MỤC LỤC CHÒM SAO -->
+        <!-- CỘT TRÁI CỐ ĐỊNH: TIẾN ĐỘ + MỤC LỤC HÀNH TINH -->
         <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 sticky-rail space-y-4">
           <div class="hud-panel p-4">
             <div class="flex items-center justify-between border-b border-pink-100 pb-2 mb-3">
@@ -259,7 +270,7 @@
             </div>
           </div>
 
-          <!-- MỤC LỤC KIỂU DÃY SAO -->
+          <!-- MỤC LỤC KIỂU DÃY HÀNH TINH -->
           <div class="hud-panel p-4">
             <div class="text-center font-serif-title italic text-purple-900 text-lg mb-3">
               <span class="text-pink-500 text-sm">✦</span> Mục lục <span class="text-pink-500 text-sm">✦</span>
@@ -367,7 +378,6 @@
         title: "Video dự án nhóm giữa kỳ",
         subtitle: "Chủ đề: Dùng AI để luyện nói tiếng Anh — Lợi ích và hạn chế",
         description: "Sản phẩm video tổng hợp của nhóm trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Nhóm 1 — lớp QHF11), video được lưu trữ và phát trực tuyến qua Google Drive.",
-        role: "Trưởng nhóm điều phối tiến độ trên Trello, tổng hợp kịch bản trên Google Docs và cả nhóm cùng đồng hành hoàn thiện sản phẩm.",
         driveFileId: "1kBH3s0RzhF_1k1Z5S1s_hMXi9-jBAE0v"
       },
 
@@ -387,6 +397,7 @@
       assignments: [
         {
           id: "01",
+          planetIcon: "🪐",
           planet: "PLANET 01 • FILE SYSTEM",
           shortTitle: "Thao tác cơ bản với tệp tin và thư mục",
           title: "Thao tác cơ bản với tệp tin và thư mục",
@@ -402,6 +413,7 @@
         },
         {
           id: "02",
+          planetIcon: "🌍",
           planet: "PLANET 02 • SOURCE EVAL",
           shortTitle: "Tìm kiếm và đánh giá nguồn học thuật",
           title: "Tìm kiếm, đánh giá và xếp hạng độ tin cậy của nguồn thông tin học thuật",
@@ -417,6 +429,7 @@
         },
         {
           id: "03",
+          planetIcon: "🌙",
           planet: "PLANET 03 • PROMPT LAB",
           shortTitle: "Ứng dụng Prompt Engineering",
           title: "Ứng dụng Prompt Engineering tối ưu hóa kết quả học tập qua các mô hình ngôn ngữ lớn",
@@ -432,6 +445,7 @@
         },
         {
           id: "04",
+          planetIcon: "☄️",
           planet: "PLANET 04 • TEAM ORBIT",
           shortTitle: "Công cụ hợp tác trực tuyến nhóm",
           title: "Báo cáo sử dụng công cụ hợp tác trực tuyến trong dự án nhóm",
@@ -447,6 +461,7 @@
         },
         {
           id: "05",
+          planetIcon: "✨",
           planet: "PLANET 05 • CREATIVE AI",
           shortTitle: "AI tạo sinh sáng tạo nội dung số",
           title: "Ứng dụng AI tạo sinh trong dịch tên phim Trung Quốc sang tiếng Việt và thiết kế slide",
@@ -462,6 +477,7 @@
         },
         {
           id: "06",
+          planetIcon: "🌸",
           planet: "PLANET 06 • ETHICS CORE",
           shortTitle: "Sử dụng AI có trách nhiệm",
           title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
@@ -514,7 +530,6 @@
 
     let currentPageIndex = 0;
 
-    /* ===== CANVAS: SAO NHỎ DI CHUYỂN & SAO BĂNG LƯỚT QUA ===== */
     function initGalaxyCanvas() {
       const canvas = document.getElementById("galaxy-canvas");
       const ctx = canvas.getContext("2d");
@@ -558,7 +573,6 @@
       function draw() {
         ctx.clearRect(0, 0, w, h);
 
-        // Vẽ sao nhỏ trôi nhẹ
         for (const s of stars) {
           s.x += s.vx;
           s.y += s.vy;
@@ -575,7 +589,6 @@
           ctx.fill();
         }
 
-        // Vẽ sao băng
         for (let i = shootingStars.length - 1; i >= 0; i--) {
           const st = shootingStars[i];
           const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
@@ -603,7 +616,6 @@
       draw();
     }
 
-    /* ===== BỤI SAO THEO CHUỘT ===== */
     let sparkleEnabled = true;
     let lastSparkleTime = 0;
     const SPARKS = ["✦", "✧", "✨", "·"];
@@ -649,20 +661,24 @@
       document.getElementById("crew-email").textContent = s.email;
     }
 
-    /* ===== RENDER MỤC LỤC KIỂU CHÒM SAO ZIC-ZAC ===== */
+    /* ===== RENDER MỤC LỤC HÀNH TINH ZIC-ZAC THẲNG HÀNG ===== */
     function renderNav() {
       const container = document.getElementById("nav-container");
       const introActive = currentPageIndex === 0 ? "bg-white border-pink-300 shadow-sm text-pink-800" : "bg-white/60 border-transparent text-slate-700 hover:bg-white/90";
 
-      const offsets = [8, 22, 10, 24, 9, 20]; // Độ lệch zic-zac của 6 ngôi sao
+      // Vị trí trái/phải của từng hành tinh trong cột 42px (cột số 01-06 và tên bài luôn thẳng tắp!)
+      const planetOffsets = [2, 18, 4, 20, 2, 16];
+
       const assignmentItems = PORTFOLIO_DATA.assignments.map((a, i) => {
         const pageIdx = i + 1;
         const active = currentPageIndex === pageIdx ? "active" : "";
-        const ml = offsets[i];
+        const ml = planetOffsets[i];
         return `
           <button type="button" data-index="${pageIdx}" class="nav-star-item ${active}">
-            <span class="star-node" style="margin-left:${ml}px"></span>
-            <span class="font-hud text-[10px] text-pink-600 font-semibold w-5 shrink-0">${a.id}</span>
+            <div class="planet-track">
+              <span class="planet-badge" style="margin-left:${ml}px">${a.planetIcon}</span>
+            </div>
+            <span class="font-hud text-[10px] text-pink-600 font-semibold">${a.id}</span>
             <span class="text-xs italic font-medium text-slate-700 leading-snug">${a.shortTitle}</span>
           </button>
         `;
@@ -682,9 +698,10 @@
         <div class="pt-3 pb-1 px-1">
           <div class="font-serif-title italic font-bold text-purple-900 text-sm mb-2">Bài tập thực hành</div>
           <div class="constellation-list">
-            <svg class="constellation-svg" viewBox="0 0 38 240" preserveAspectRatio="none">
-              <polyline points="14,20 28,60 16,100 30,140 15,180 26,220"
-                fill="none" stroke="rgba(168,85,247,0.38)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <!-- Đường nét đứt nối các hành tinh khớp đúng tọa độ -->
+            <svg class="pointer-events-none absolute top-0 left-1 w-[42px] h-full" viewBox="0 0 42 264" preserveAspectRatio="none">
+              <polyline points="11,22 27,66 13,110 29,154 11,198 25,242"
+                fill="none" stroke="rgba(168,85,247,0.36)" stroke-width="1.5" stroke-dasharray="4 4" />
             </svg>
             ${assignmentItems}
           </div>
@@ -726,7 +743,7 @@
         <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${d.code}</div>
           <h1 class="font-serif-title italic text-3xl sm:text-4xl font-bold text-odyssey">${d.title}</h1>
-          <p class="text-xs text-slate-500 mt-1.5 font-medium">${d.subtitle}</p>
+          <p class="text-xs text-slate-500 mt-1 font-medium">${d.subtitle}</p>
         </div>
 
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">${d.portfolioGoals}</p>
@@ -749,7 +766,7 @@
       return `
         <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${a.planet}</div>
-          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey leading-snug">${a.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey">${a.title}</h1>
         </div>
 
         <div class="space-y-6">
@@ -804,14 +821,11 @@
       return `
         <div class="border-b border-pink-100 pb-4 mb-6">
           <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${v.code}</div>
-          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey leading-snug">${v.title}</h1>
+          <h1 class="font-serif-title italic text-2xl sm:text-3xl font-bold text-odyssey">${v.title}</h1>
           <p class="text-xs text-slate-500 mt-1 font-medium">${v.subtitle}</p>
         </div>
 
-        <p class="text-sm text-slate-700 leading-relaxed mb-4">${v.description}</p>
-        <p class="text-sm text-purple-950 bg-pink-50/75 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-5 rounded-r-lg">
-          <strong>Vai trò của mình:</strong> ${v.role}
-        </p>
+        <p class="text-sm text-slate-700 leading-relaxed mb-5">${v.description}</p>
 
         <div class="flex justify-end mb-3">
           <a href="${viewUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
