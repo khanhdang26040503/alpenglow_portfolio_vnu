@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROSE GALAXY | Digital Portfolio - Lê Khánh Đăng</title>
+  <title>Digital Odyssey — Lê Khánh Đăng | Portfolio Kỹ năng số</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,10 +20,8 @@
     :root {
       --bg-rose-galaxy: #f9eef6;
       --rose-accent: #be185d;
-      --rose-soft: #ec4899;
       --plum-deep: #3b0764;
-      --lavender-accent: #7e22ce;
-      --hud-glass: rgba(255, 255, 255, 0.84);
+      --hud-glass: rgba(255, 255, 255, 0.85);
     }
 
     body {
@@ -35,8 +33,8 @@
         radial-gradient(circle at 88% 12%, rgba(192, 132, 252, 0.28) 0%, transparent 44%),
         radial-gradient(circle at 52% 88%, rgba(251, 207, 232, 0.48) 0%, transparent 48%),
         radial-gradient(circle at 75% 60%, rgba(167, 139, 250, 0.18) 0%, transparent 38%),
-        radial-gradient(rgba(190, 24, 93, 0.25) 1px, transparent 1px),
-        radial-gradient(rgba(126, 34, 206, 0.20) 1px, transparent 1px);
+        radial-gradient(rgba(190, 24, 93, 0.24) 1px, transparent 1px),
+        radial-gradient(rgba(126, 34, 206, 0.18) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 92px 92px, 148px 148px;
       background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 44px 62px;
       background-attachment: fixed;
@@ -48,7 +46,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* Khung HUD vát góc phong cách Rose Galaxy */
     .hud-panel {
       background: var(--hud-glass);
       backdrop-filter: blur(14px);
@@ -73,7 +70,6 @@
         inset 0 0 18px rgba(192, 132, 252, 0.08);
     }
 
-    /* Tiêu đề ánh hồng mâm xôi - tím galaxy */
     .text-odyssey {
       background: linear-gradient(120deg, #9d174d 0%, #db2777 48%, #7e22ce 100%);
       -webkit-background-clip: text;
@@ -97,7 +93,6 @@
       font-weight: 600;
     }
 
-    /* Sticky sidebars giống báo điện tử (chỉ cuộn cột giữa) */
     @media (min-width: 1024px) {
       .sticky-rail {
         position: sticky;
@@ -115,7 +110,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hiệu ứng bụi sao hồng - tím theo chuột */
     .sparkle-particle {
       position: fixed;
       pointer-events: none;
@@ -128,7 +122,6 @@
       100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15) rotate(var(--rot)); }
     }
 
-    /* Thanh cuộn tông hồng dịu */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(249, 238, 246, 0.9); }
     ::-webkit-scrollbar-thumb { background: rgba(219, 39, 119, 0.35); border-radius: 999px; }
@@ -145,16 +138,14 @@
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <div>
-          <div class="font-hud font-bold text-sm sm:text-base text-odyssey leading-none">ROSE GALAXY • PORTFOLIO</div>
-          <div class="text-[10px] tracking-[0.18em] text-purple-700/90 uppercase mt-0.5 font-medium">Digital Skills • VNU1001 (QHF11)</div>
+          <div class="font-hud font-bold text-sm sm:text-base text-odyssey leading-none">DIGITAL ODYSSEY</div>
+          <div class="text-[10px] tracking-[0.16em] text-purple-700/90 uppercase mt-0.5 font-medium">Lê Khánh Đăng • VNU1001 (QHF11)</div>
         </div>
       </div>
 
       <div class="hidden md:flex items-center gap-2 px-4 py-1 border border-pink-300 bg-pink-50/80 rounded-full text-[11px] font-hud text-pink-800">
         <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-        <span>DIGITAL ODYSSEY • ALL SYSTEMS READY</span>
-      </div>
-
+<title>Alpenglow — Lê Khánh Đăng | Portfolio Kỹ năng số</title>      </div>
       <div class="flex items-center gap-2.5">
         <button id="toggle-sparkle-btn" type="button" class="px-3 py-1.5 rounded border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-medium transition">
           ✨ <span class="hidden sm:inline">Stardust: Bật</span>
@@ -163,13 +154,11 @@
     </div>
   </header>
 
-  <!-- BỐ CỤC 3 CỘT CHUẨN BÁO ĐIỆN TỬ (2 BÊN CỐ ĐỊNH, CHỈ CUỘN CỘT GIỮA) -->
+  <!-- BỐ CỤC 3 CỘT CHUẨN BÁO ĐIỆN TỬ -->
   <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-5 lg:py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- =============================================================== -->
-      <!-- CỘT TRÁI CỐ ĐỊNH: MISSION STATUS + MỤC LỤC 6 HÀNH TINH          -->
-      <!-- =============================================================== -->
+      <!-- CỘT TRÁI CỐ ĐỊNH: MISSION STATUS + MỤC LỤC -->
       <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 sticky-rail space-y-4">
         <div class="hud-panel p-4">
           <div class="flex items-center justify-between border-b border-pink-200 pb-2 mb-3">
@@ -197,7 +186,6 @@
           </div>
         </div>
 
-        <!-- Mục lục điều hướng -->
         <div class="hud-panel p-3.5">
           <div class="font-hud text-[10px] tracking-widest text-pink-800 border-b border-pink-200 pb-2 mb-2 px-1">
             NAVIGATION LOG
@@ -206,20 +194,17 @@
         </div>
       </aside>
 
-      <!-- =============================================================== -->
-      <!-- CỘT GIỮA: NỘI DUNG CHÍNH (CUỘN ĐỘC LẬP)                         -->
-      <!-- =============================================================== -->
+      <!-- CỘT GIỮA: NỘI DUNG CHÍNH -->
       <main class="lg:col-span-6 min-w-0 space-y-5">
         <article id="page-content" class="hud-panel p-5 sm:p-7 lg:p-8 page-fade"></article>
 
-        <!-- Thanh chuyển trang dưới bài -->
         <div class="hud-panel px-5 py-3.5 flex items-center justify-between gap-3">
           <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-pink-800 bg-pink-50/70 border border-pink-300 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
             <span>Mục trước</span>
           </button>
 
-          <span id="page-indicator" class="font-hud text-xs text-purple-700 font-semibold">LOG 1 / 9</span>
+          <span id="page-indicator" class="font-hud text-xs text-purple-700 font-semibold">LOG 1 / 10</span>
 
           <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-pink-800 bg-pink-50/70 border border-pink-300 hover:bg-pink-100 disabled:opacity-35 disabled:cursor-not-allowed transition">
             <span>Mục tiếp</span>
@@ -228,9 +213,7 @@
         </div>
       </main>
 
-      <!-- =============================================================== -->
-      <!-- CỘT PHẢI CỐ ĐỊNH: HỒ SƠ SINH VIÊN + DATA SYNC                   -->
-      <!-- =============================================================== -->
+      <!-- CỘT PHẢI CỐ ĐỊNH: ẢNH CHÂN DUNG LỚN + HỒ SƠ SINH VIÊN -->
       <aside class="lg:col-span-3 sticky-rail space-y-4">
         <div class="hud-panel hud-panel-lavender p-4">
           <div class="flex items-center justify-between border-b border-purple-200 pb-2 mb-3">
@@ -238,15 +221,14 @@
             <span class="font-hud text-[10px] text-pink-700 font-semibold">No.26040503</span>
           </div>
 
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden border-2 border-pink-300 bg-pink-50 shadow-sm">
-              <img id="crew-avatar" src="" alt="Avatar" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/160x160/fce7f3/9d174d?text=LKD';">
+          <!-- Ảnh chân dung lớn nổi bật -->
+          <div class="mb-4 text-center">
+            <div class="w-full max-w-[220px] aspect-[3/4] mx-auto rounded-xl overflow-hidden border-2 border-pink-300 bg-pink-50 shadow-md shadow-pink-500/15">
+              <img id="crew-avatar" src="./AnhThe.jpg" alt="Ảnh chân dung Lê Khánh Đăng" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/300x400/fce7f3/9d174d?text=AnhThe.jpg';">
             </div>
-            <div class="min-w-0">
-              <div id="crew-name" class="font-bold text-purple-950 text-base truncate">Lê Khánh Đăng</div>
-              <div class="text-[11px] font-hud text-pink-700 uppercase mt-0.5">Language Explorer</div>
-              <div id="crew-mssv" class="text-xs text-slate-500 mt-0.5">MSSV: 26040503</div>
-            </div>
+            <div id="crew-name" class="font-bold text-purple-950 text-lg mt-3">Lê Khánh Đăng</div>
+            <div class="text-[11px] font-hud text-pink-700 uppercase mt-0.5">Language Explorer</div>
+            <div id="crew-mssv" class="text-xs text-slate-500 mt-0.5">MSSV: 26040503</div>
           </div>
 
           <div class="space-y-2 text-xs text-slate-700 border-t border-purple-200/70 pt-3">
@@ -273,7 +255,6 @@
           </div>
         </div>
 
-        <!-- Khung DATA SYNC -->
         <div class="hud-panel p-4">
           <div class="flex items-center justify-between mb-2">
             <div>
@@ -283,7 +264,7 @@
             <i data-lucide="sparkles" class="w-6 h-6 text-purple-500 animate-pulse"></i>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed">
-            Mỗi bài thực hành (CNS1–CNS6) được đóng gói thành 1 tệp PDF độc lập và nhúng trực tiếp để tiện đối chiếu, tải xuống.
+            Mỗi bài thực hành (CNS1–CNS6) được đóng gói thành 1 tệp PDF độc lập và được upload trực tiếp để tiện đối chiếu, tải xuống.
           </p>
         </div>
       </aside>
@@ -291,7 +272,6 @@
     </div>
   </div>
 
-  <!-- Toast thông báo -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 hud-panel text-xs text-pink-900 font-medium">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-pink-600"></i>
     <span id="toast-message"></span>
@@ -307,14 +287,25 @@
         school: "ĐH Ngoại ngữ, ĐHQGHN",
         course: "VNU1001 • QHF11",
         email: "26040503@vnu.edu.vn",
-        avatarUrl: "https://placehold.co/160x160/fce7f3/9d174d?text=LKD"
+        avatarUrl: "./AnhThe.jpg"
+      },
+
+      // Khi up video lên Google Drive xong, cậu lấy mã ID trong link rồi dán vào đây nhé!
+      // Ví dụ link: https://drive.google.com/file/d/ABC123XYZ/view?usp=sharing -> ID là "ABC123XYZ"
+      groupVideo: {
+        code: "MIDTERM PROJECT",
+        title: "Video dự án nhóm giữa kỳ",
+        subtitle: "Chủ đề: Dùng AI để luyện nói tiếng Anh — Lợi ích và hạn chế",
+        description: "Sản phẩm video tổng hợp của nhóm trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Nhóm 1_lớp QHF11), video được lưu trữ và phát trực tuyến qua Google Drive.",
+        role: "Trưởng nhóm điều phối tiến độ trên Trello, tổng hợp kịch bản trên Google Docs và cả nhóm cùng đồng hành hoàn thiện sản phẩm.",
+        driveFileId: "https://drive.google.com/file/d/1kBH3s0RzhF_1k1Z5S1s_hMXi9-jBAE0v/view?usp=drive_link"
       },
 
       intro: {
         code: "MISSION BRIEFING",
-        title: "Lời mở đầu",
+        title: "Digital Odyssey — Lời mở đầu",
         subtitle: "NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG AI • LỚP QHF11",
-        portfolioGoals: "Chào mừng bạn đến với Portfolio Kỹ năng số của mình — sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Không gian này được xây dựng như một cuốn nhật ký học thuật trong khuôn khổ học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11), lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF trực tiếp và những bài học rút ra của bản thân.",
+        portfolioGoals: "Chào mừng bạn đến với Digital Odyssey — Portfolio Kỹ năng số của mình, sinh viên ngành Ngôn ngữ Anh, Khoa Ngôn ngữ và Văn hóa Anh. Không gian này được xây dựng như một cuốn nhật ký học thuật trong khuôn khổ học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (lớp QHF11), lưu giữ trọn vẹn 6 sản phẩm thực hành kèm minh chứng PDF trực tiếp và những bài học rút ra của bản thân.",
         learningGoals: [
           "Rèn thói quen tổ chức tệp tin, thư mục và dữ liệu học tập gọn gàng, an toàn.",
           "Nâng cao kỹ năng tìm kiếm, đánh giá và trích dẫn nguồn học thuật uy tín.",
@@ -446,13 +437,13 @@
     const PAGES = [
       { id: "intro", label: "Lời mở đầu", code: "BRIEF", type: "intro" },
       ...PORTFOLIO_DATA.assignments.map(a => ({ id: `bai-${a.id}`, label: a.shortTitle, code: a.id, type: "assignment", data: a })),
+      { id: "video", label: "Video dự án nhóm", code: "VID", type: "video" },
       { id: "overview", label: "Kỹ năng & Công cụ", code: "STAT", type: "overview" },
       { id: "conclusion", label: "Tổng kết", code: "END", type: "conclusion" }
     ];
 
     let currentPageIndex = 0;
 
-    // Hiệu ứng bụi sao hồng - tím theo chuột
     let sparkleEnabled = true;
     let lastSparkleTime = 0;
     const SPARKS = ["✦", "✧", "✨", "·"];
@@ -565,10 +556,9 @@
         </div>
 
         <div class="space-y-6">
-          <!-- I. Tóm tắt -->
           <section class="bg-pink-50/55 border border-pink-200 p-5 rounded-sm">
             <h2 class="font-hud text-xs text-pink-800 tracking-wider mb-3">I. TÓM TẮT NỘI DUNG THỰC HIỆN</h2>
-            <p class="text-sm text-purple-950 bg-white/80 border-l-3 border-pink-500 pl-3.5 py-2.5 mb-4 shadow-sm">
+            <p class="text-sm text-purple-950 bg-white/80 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-4 shadow-sm">
               <strong>Mục tiêu:</strong> ${a.objective}
             </p>
             <ul class="space-y-2 text-sm text-slate-700 mb-4">
@@ -584,7 +574,6 @@
             </div>
           </section>
 
-          <!-- II. PDF viewer -->
           <section class="bg-purple-50/50 border border-purple-200 p-4 sm:p-5 rounded-sm">
             <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
               <h2 class="font-hud text-xs text-purple-800 tracking-wider">II. SẢN PHẨM THỰC HÀNH (PDF)</h2>
@@ -602,12 +591,50 @@
             </div>
           </section>
 
-          <!-- III. Tự đánh giá & Rút kinh nghiệm -->
           <section class="bg-white/80 border border-pink-200 p-5 rounded-sm">
             <h2 class="font-hud text-xs text-pink-800 tracking-wider mb-2">III. BÀI HỌC RÚT RA</h2>
             <p class="text-sm text-slate-700 italic leading-relaxed">"${a.reflection}"</p>
           </section>
         </div>
+      `;
+    }
+
+    function renderVideoPage() {
+      const v = PORTFOLIO_DATA.groupVideo;
+      const isPlaceholder = v.driveFileId.includes("DÁN_MÃ_ID");
+      const previewUrl = `https://drive.google.com/file/d/${v.driveFileId}/preview`;
+      const viewUrl = `https://drive.google.com/file/d/${v.driveFileId}/view`;
+
+      return `
+        <div class="border-b border-pink-200 pb-4 mb-6">
+          <div class="font-hud text-[10px] text-purple-700 tracking-widest mb-1.5">${v.code}</div>
+          <h1 class="text-xl sm:text-2xl font-bold text-odyssey leading-snug">${v.title}</h1>
+          <p class="text-xs text-slate-500 mt-1 font-medium">${v.subtitle}</p>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">${v.description}</p>
+        <p class="text-sm text-purple-950 bg-pink-50/75 border-l-4 border-pink-500 pl-3.5 py-2.5 mb-5">
+          <strong>Vai trò của mình:</strong> ${v.role}
+        </p>
+
+        ${isPlaceholder ? `
+          <div class="bg-purple-50/70 border border-dashed border-purple-300 p-6 text-center rounded-sm">
+            <i data-lucide="video" class="w-10 h-10 text-purple-500 mx-auto mb-2"></i>
+            <p class="text-sm font-medium text-purple-900">Chưa gắn link Google Drive</p>
+            <p class="text-xs text-slate-600 mt-1">
+              Khi up video lên Google Drive xong (chế độ <em>Bất kỳ ai có đường liên kết</em>), cậu dán mã ID vào biến <code>driveFileId</code> trong <code>index.html</code> là video sẽ phát trực tiếp tại đây!
+            </p>
+          </div>
+        ` : `
+          <div class="flex justify-end mb-3">
+            <a href="${viewUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-pink-600 hover:bg-pink-700 text-white transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở trên Google Drive
+            </a>
+          </div>
+          <div class="border border-pink-200 bg-black rounded-sm overflow-hidden aspect-video">
+            <iframe src="${previewUrl}" class="w-full h-full" allow="autoplay" allowfullscreen title="Video dự án nhóm"></iframe>
+          </div>
+        `}
       `;
     }
 
@@ -674,6 +701,7 @@
 
       if (p.type === "intro") box.innerHTML = renderIntroPage();
       else if (p.type === "assignment") box.innerHTML = renderAssignmentPage(p.data);
+      else if (p.type === "video") box.innerHTML = renderVideoPage();
       else if (p.type === "overview") box.innerHTML = renderOverviewPage();
       else box.innerHTML = renderConclusionPage();
 
