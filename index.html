@@ -63,6 +63,26 @@
       z-index: 0;
     }
 
+    /* Thanh tiến độ đọc mảnh chạy ngay dưới Header */
+    #reading-progress {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 45;
+      background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8);
+      box-shadow: 0 0 8px rgba(236, 72, 153, 0.65);
+      transition: width 0.12s ease-out;
+      pointer-events: none;
+    }
+
+    /* Thanh kỹ năng chạy mượt từ 0% */
+    .skill-fill {
+      width: 0%;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .card-elevated {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(20px);
@@ -370,6 +390,9 @@
         </div>
       </div>
     </header>
+
+    <!-- THANH TIẾN ĐỘ ĐỌC MẢNH CHẠY DỌC DƯỚI HEADER -->
+    <div id="reading-progress"></div>
 
     <!-- BỐ CỤC 3 CỘT -->
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-6">
@@ -1051,7 +1074,7 @@
                 <span class="font-hud text-pink-700">${s.value}%</span>
               </div>
               <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500" style="width:${s.value}%"></div>
+                <div class="skill-fill h-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500" data-width="${s.value}%"></div>
               </div>
             </div>
           `).join("")}
@@ -1106,6 +1129,17 @@
       document.getElementById("prev-btn").disabled = currentPageIndex === 0;
       document.getElementById("next-btn").disabled = currentPageIndex === PAGES.length - 1;
 
+      if (p.type === "overview") {
+        setTimeout(() => {
+          box.querySelectorAll(".skill-fill").forEach(el => {
+            el.style.width = el.getAttribute("data-width");
+          });
+        }, 60);
+      }
+
+      const prog = document.getElementById("reading-progress");
+      if (prog) prog.style.width = "0%";
+
       renderNav();
       updateMissionHud();
       lucide.createIcons();
@@ -1123,6 +1157,15 @@
         btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
       });
     }
+
+    window.addEventListener("scroll", () => {
+      const prog = document.getElementById("reading-progress");
+      if (!prog) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      prog.style.width = `${pct}%`;
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       initGalaxyCanvas();
