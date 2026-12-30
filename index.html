@@ -63,6 +63,103 @@
       z-index: 0;
     }
 
+    /* ===== PHONG CÁCH RIÊNG CHO TRANG BÌA (PPW SPACE SOUL-ODYSSEY) ===== */
+    #cover-screen.hero-space {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 86, 48, 0.22), transparent 52%),
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.22), transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(236, 72, 153, 0.16), transparent 45%),
+        #070512;
+      color: #f8fafc;
+    }
+
+    .space-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 24%, #ffffff, transparent),
+        radial-gradient(1px 1px at 28% 72%, #ffd6a5, transparent),
+        radial-gradient(1.5px 1.5px at 68% 18%, #e9d5ff, transparent),
+        radial-gradient(1px 1px at 84% 64%, #ffffff, transparent),
+        radial-gradient(2px 2px at 46% 86%, #ff8a65, transparent),
+        radial-gradient(1px 1px at 90% 34%, #ffffff, transparent);
+      background-size: 320px 260px;
+      opacity: 0.72;
+      z-index: 0;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 700px);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-radius: 26px;
+      background: rgba(16, 12, 28, 0.68);
+      border: 1px solid rgba(255, 198, 160, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.6),
+        0 0 42px rgba(255, 86, 48, 0.12);
+    }
+
+    .title-orbit-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 1.85rem 0 1.25rem;
+    }
+
+    .orbit-rings {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: min(100%, 600px);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px rgba(255, 180, 140, 0.6));
+    }
+
+    .title-ppw {
+      position: relative;
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.15rem, 6.2vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffe3c2 0%, #ff6b3d 48%, #a62619 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(255, 90, 54, 0.48));
+    }
+
+    .hero-divider {
+      width: min(260px, 65%);
+      height: 1px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(90deg, transparent, rgba(255, 214, 165, 0.78), transparent);
+    }
+
+    .hero-info {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .hero-cta-ppw {
+      background: linear-gradient(90deg, #ff5733 0%, #d946ef 100%);
+      box-shadow: 0 10px 28px rgba(255, 87, 51, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .hero-cta-ppw:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 34px rgba(217, 70, 239, 0.48);
+    }
+
     /* Thanh tiến độ đọc mảnh chạy ngay dưới Header */
     #reading-progress {
       position: fixed;
@@ -364,44 +461,68 @@
   <canvas id="galaxy-canvas"></canvas>
 
   <!-- =============================================================== -->
-  <!-- TRANG BÌA CHÀO ĐÓN (LANDING COVER)                              -->
+  <!-- TRANG BÌA CHÀO ĐÓN (PHONG CÁCH PPW SPACE SOUL-ODYSSEY)          -->
   <!-- =============================================================== -->
-  <section id="cover-screen" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <section id="cover-screen" class="hero-space relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <div class="space-stars" aria-hidden="true"></div>
+
     <!-- Nút đổi Sáng/Tối ở góc trên bên phải trang bìa -->
     <button type="button" class="toggle-theme-btn theme-orb-btn fixed top-5 right-5 z-30" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
 
-    <div class="card-elevated max-w-xl w-full p-8 sm:p-11 text-center page-fade">
-      <p class="text-xs text-purple-700/80 italic mb-2">✦ Chào mừng bạn ghé thăm không gian số của mình</p>
-      <p class="text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase">Đại học Quốc gia Hà Nội</p>
-      <p class="text-[11px] tracking-[0.14em] text-slate-500 uppercase mt-0.5">Trường Đại học Ngoại ngữ</p>
+    <div class="hero-card page-fade">
+      <p class="text-xs sm:text-sm text-[#f5c2a8] tracking-[0.04em] mb-2">✦ Chào mừng bạn ghé thăm không gian số của mình</p>
+      <p class="text-[11px] font-semibold tracking-[0.18em] text-slate-300 uppercase">Đại học Quốc gia Hà Nội</p>
+      <p class="text-[11px] tracking-[0.14em] text-slate-100 uppercase font-bold mt-0.5">Trường Đại học Ngoại ngữ</p>
 
       <!-- Logo VNU -->
-      <div class="flex items-center justify-center gap-3 mt-4 mb-2">
-        <img src="./logo-vnu.png" alt="Logo VNU" class="h-11 object-contain"
+      <div class="flex items-center justify-center gap-3 mt-4 mb-1">
+        <img src="./logo-vnu.png" alt="Logo VNU" class="h-11 object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.22)]"
              onerror="this.style.display='none'; document.getElementById('vnu-fallback-cover').classList.remove('hidden');">
-        <div id="vnu-fallback-cover" class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 font-bold text-xs tracking-wider shadow-sm">
+        <div id="vnu-fallback-cover" class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-400/50 text-emerald-200 font-bold text-xs tracking-wider shadow-sm">
           <span>VNU</span>
-          <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
+          <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
           <span>ULIS</span>
         </div>
       </div>
 
-      <div class="my-5">
-        <h1 class="font-serif-title italic text-5xl sm:text-6xl font-bold text-odyssey">Alpenglow</h1>
-        <p class="text-sm sm:text-base text-slate-600 italic mt-1">
-          Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
-        </p>
+      <!-- Tiêu đề ALPENGLOW + Vòng quỹ đạo mảnh kiểu Space Soul-dyssey -->
+      <div class="title-orbit-wrap">
+        <svg class="orbit-rings" viewBox="0 0 600 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffd6a5" stop-opacity="0.1" />
+              <stop offset="35%" stop-color="#fff1e6" stop-opacity="0.92" />
+              <stop offset="70%" stop-color="#ff6b4a" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="300" cy="90" rx="265" ry="44" transform="rotate(-8 300 90)" fill="none" stroke="url(#ringGrad)" stroke-width="1.6" />
+          <ellipse cx="300" cy="90" rx="245" ry="38" transform="rotate(9 300 90)" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" opacity="0.85" />
+          <circle cx="110" cy="64" r="4.5" fill="#ffd6a5" />
+          <circle cx="485" cy="118" r="3.5" fill="#ff7a59" />
+          <circle cx="422" cy="52" r="2.8" fill="#ffffff" />
+        </svg>
+
+        <h1 class="title-ppw">ALPENGLOW</h1>
       </div>
 
-      <div class="bg-pink-50/70 border border-pink-200/80 rounded-xl p-4 text-left text-xs sm:text-sm text-slate-700 space-y-1.5 mb-7">
-        <div><strong class="text-purple-950">Sinh viên:</strong> Lê Khánh Đăng • MSSV 26040503</div>
-        <div><strong class="text-purple-950">Chuyên ngành:</strong> Ngôn ngữ Anh — Khoa Ngôn ngữ và Văn hóa Anh</div>
-        <div><strong class="text-purple-950">Học phần:</strong> VNU1001 • Lớp học phần QHF11</div>
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-[#ffd6a5] uppercase mb-2.5">
+        Space Soul-Odyssey &bull; VNU1001
+      </p>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="text-sm sm:text-base text-slate-200 italic mb-6">
+        Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
+      </p>
+
+      <div class="hero-info rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5 mb-7 max-w-lg mx-auto">
+        <div><strong class="text-[#ffd6a5]">Sinh viên:</strong> Lê Khánh Đăng &bull; MSSV 26040503</div>
+        <div><strong class="text-[#ffd6a5]">Chuyên ngành:</strong> Ngôn ngữ Anh — Khoa Ngôn ngữ và Văn hóa Anh</div>
+        <div><strong class="text-[#ffd6a5]">Học phần:</strong> VNU1001 &bull; Lớp học phần QHF11</div>
       </div>
 
-      <button id="enter-portfolio-btn" type="button" class="w-full py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-600 hover:brightness-110 shadow-lg shadow-pink-500/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+      <button id="enter-portfolio-btn" type="button" class="hero-cta-ppw w-full max-w-md mx-auto py-3.5 rounded-full font-semibold text-white text-sm sm:text-base flex items-center justify-center gap-2 active:scale-[0.98]">
         <span>Bước vào không gian số Alpenglow</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
